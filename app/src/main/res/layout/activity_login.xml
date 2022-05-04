@@ -19,11 +19,13 @@
         tools:src="@drawable/ic_panorama_solid" />
 
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="250dp"
-        android:orientation="vertical"
+        android:id="@+id/linearLayout"
+        android:layout_width="411dp"
+        android:layout_height="264dp"
 
+        android:orientation="vertical"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/loginLogo">
 
@@ -31,14 +33,13 @@
             android:id="@+id/login_email_tv"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/emailDots"
-            android:textSize="20dp"
             android:layout_marginLeft="20dp"
             android:layout_marginTop="20dp"
+            android:text="@string/emailDots"
+            android:textSize="20dp"
             app:layout_constraintLeft_toRightOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/loginLogo"
-            />
+            app:layout_constraintTop_toBottomOf="@+id/loginLogo" />
 
         <EditText
             android:id="@+id/login_email_et"
@@ -56,30 +57,72 @@
             android:id="@+id/login_password_tv"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/passwordDots"
-            android:textSize="20dp"
             android:layout_marginLeft="20dp"
             android:layout_marginTop="20dp"
+            android:text="@string/passwordDots"
+            android:textSize="20dp"
             app:layout_constraintLeft_toRightOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            />
+            app:layout_constraintStart_toStartOf="parent" />
 
         <EditText
             android:id="@+id/login_password_et"
-            android:inputType="textPassword"
             android:layout_width="match_parent"
             android:layout_height="60dp"
             android:layout_marginStart="20dp"
             android:layout_marginTop="2dp"
             android:layout_marginEnd="20dp"
+            android:inputType="textPassword"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintLeft_toRightOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/login_password_tv" />
+
+        <TextView
+            android:id="@+id/login_resetpw_tv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="10dp"
+            android:text="@string/resetPw"
+            android:textSize="12dp" />
     </LinearLayout>
 
+    <Button
+        android:id="@+id/login_login_bt"
+        android:layout_width="333dp"
+        android:layout_height="70dp"
+        android:layout_marginStart="40dp"
+        android:layout_marginTop="35dp"
+        android:layout_marginEnd="40dp"
+        android:text="@string/login"
+        android:backgroundTint="@color/blueA"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/linearLayout" />
 
+    <LinearLayout
+        android:layout_width="411dp"
+        android:layout_height="36dp"
+        android:layout_marginTop="90dp"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/login_login_bt"></LinearLayout>
 
+    <TextView
+        android:id="@+id/login_register_et"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginEnd="20dp"
+        android:text="Don't have account? Register now!"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/login_login_bt" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
