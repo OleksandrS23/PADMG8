@@ -3,4 +3,6 @@
     <string name="email">Email</string>
     <string name="emailDots">Email:</string>
     <string name="passwordDots">Password:</string>
+    <string name="resetPw">Forgot password? Recover here!</string>
+    <string name="login">Login</string>
 </resources>
