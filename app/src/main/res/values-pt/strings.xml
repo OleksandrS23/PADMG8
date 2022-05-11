@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PADM</string>
+    <string name="email">Email</string>
+    <string name="emailDots">Email</string>
+    <string name="passwordDots">Palavra-Passe</string>
+    <string name="resetPw">Esqueceste-te da palavra-passe? Clica aqui!</string>
+    <string name="login">Entrar</string>
+    <string name="account">Conta</string>
+</resources>
