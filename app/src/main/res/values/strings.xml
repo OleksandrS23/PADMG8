@@ -5,4 +5,5 @@
     <string name="passwordDots">Password:</string>
     <string name="resetPw">Forgot password? Recover here!</string>
     <string name="login">Login</string>
+    <string name="account">Account</string>
 </resources>
