@@ -7,4 +7,8 @@
     <string name="resetPw">Esqueceste-te da palavra-passe? Clica aqui!</string>
     <string name="login">Entrar</string>
     <string name="account">Conta</string>
+    <string name="profile">Editar perfil</string>
+    <string name="history">Histórico</string>
+    <string name="wallet">Carteira</string>
+    <string name="logout">Terminar Sessão</string>
 </resources>
