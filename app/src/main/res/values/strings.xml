@@ -18,4 +18,6 @@
     <string name="changePassword">Change Password</string>
     <string name="repeatPassword">Repeat Password:</string>
     <string name="deleteAccount">Delete Account</string>
+    <string name="back">Go back</string>
+    <string name="plus" translatable="false">+</string>
 </resources>
