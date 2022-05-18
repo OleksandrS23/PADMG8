@@ -3,10 +3,8 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
-        <entry key="..\:/ProjectsAS/PADMG8/app/src/main/res/layout/activity_login.xml" value="0.33" />
-        <entry key="..\:/ProjectsAS/PADMG8/app/src/main/res/layout/activity_main.xml" value="0.36666666666666664" />
-        <entry key="..\:/ProjectsAS/PADMG8/app/src/main/res/layout/activity_user.xml" value="0.36666666666666664" />
         <entry key="..\:/Users/pedro/AndroidStudioProjects/PADMG8/app/src/main/res/drawable-v24/ic_launcher_foreground.xml" value="0.206" />
+        <entry key="..\:/Users/pedro/AndroidStudioProjects/PADMG8/app/src/main/res/drawable/border.xml" value="0.121" />
         <entry key="..\:/Users/pedro/AndroidStudioProjects/PADMG8/app/src/main/res/drawable/ic_arrow_left_solid.xml" value="0.206" />
         <entry key="..\:/Users/pedro/AndroidStudioProjects/PADMG8/app/src/main/res/drawable/ic_clock_rotate_left_solid.xml" value="0.206" />
         <entry key="..\:/Users/pedro/AndroidStudioProjects/PADMG8/app/src/main/res/drawable/ic_image_solid.xml" value="0.206" />
@@ -14,7 +12,10 @@
         <entry key="..\:/Users/pedro/AndroidStudioProjects/PADMG8/app/src/main/res/drawable/ic_user_solid.xml" value="0.206" />
         <entry key="..\:/Users/pedro/AndroidStudioProjects/PADMG8/app/src/main/res/drawable/ic_wallet_solid.xml" value="0.206" />
         <entry key="..\:/Users/pedro/AndroidStudioProjects/PADMG8/app/src/main/res/layout/activity_login.xml" value="0.2269021739130435" />
+        <entry key="..\:/Users/pedro/AndroidStudioProjects/PADMG8/app/src/main/res/layout/activity_main.xml" value="0.10989583333333333" />
+        <entry key="..\:/Users/pedro/AndroidStudioProjects/PADMG8/app/src/main/res/layout/activity_profile.xml" value="0.2" />
         <entry key="..\:/Users/pedro/AndroidStudioProjects/PADMG8/app/src/main/res/layout/activity_user.xml" value="0.176" />
+        <entry key="..\:/Users/pedro/AndroidStudioProjects/PADMG8/app/src/main/res/layout/border.xml" value="0.1390625" />
       </map>
     </option>
   </component>

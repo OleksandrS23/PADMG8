@@ -6,4 +6,16 @@
     <string name="resetPw">Forgot password? Recover here!</string>
     <string name="login">Login</string>
     <string name="account">Account</string>
+    <string name="profile">Edit profile</string>
+    <string name="history">History</string>
+    <string name="wallet">Walltet</string>
+    <string name="logout">Logout</string>
+    <string name="user">User</string>
+    <string name="username">Username</string>
+    <string name="birthday">Birthday</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="changePassword">Change Password</string>
+    <string name="repeatPassword">Repeat Password:</string>
+    <string name="deleteAccount">Delete Account</string>
 </resources>
