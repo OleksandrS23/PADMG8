@@ -25,4 +25,5 @@
     <string name="dateDots">Data:</string>
     <string name="birthDateDots">Data de nascimento:</string>
     <string name="register">Registar</string>
+    <string name="trip">Viagem</string>
 </resources>
