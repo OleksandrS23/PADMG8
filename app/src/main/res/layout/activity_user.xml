@@ -79,7 +79,7 @@
                 android:layout_height="match_parent"
                 android:textColor="@color/black"
                 android:gravity="center"
-                android:text="Dados do Utilizador"
+                android:text="@string/profile"
                 android:textSize="20dp" />
         </LinearLayout>
 
@@ -105,7 +105,7 @@
                 android:layout_height="match_parent"
                 android:textColor="@color/black"
                 android:gravity="center"
-                android:text="Histórico"
+                android:text="@string/history"
                 android:textSize="20dp" />
         </LinearLayout>
 
@@ -131,7 +131,7 @@
                 android:textColor="@color/black"
                 android:layout_height="match_parent"
                 android:gravity="center"
-                android:text="Carteira"
+                android:text="@string/wallet"
                 android:textSize="20dp" />
         </LinearLayout>
     </LinearLayout>
@@ -143,7 +143,7 @@
         android:clickable="true"
         android:gravity="center"
         android:minHeight="48dp"
-        android:text="Terminar Sessão"
+        android:text="@string/logout"
         android:textSize="20dp"
         app:layout_constraintBottom_toBottomOf="parent" />
 
