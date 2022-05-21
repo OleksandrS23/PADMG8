@@ -10,9 +10,9 @@
     <string name="history">History</string>
     <string name="wallet">Walltet</string>
     <string name="logout">Logout</string>
-    <string name="user">User</string>
+    <string name="user">User:</string>
     <string name="username">Username</string>
-    <string name="birthday">Birthday</string>
+    <string name="birthday">Birthday:</string>
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>
     <string name="changePassword">Change Password</string>

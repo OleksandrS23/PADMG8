@@ -11,4 +11,13 @@
     <string name="history">Histórico</string>
     <string name="wallet">Carteira</string>
     <string name="logout">Terminar Sessão</string>
+    <string name="user">Utilizador:</string>
+    <string name="username">Nome de utilizador:</string>
+    <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="deleteAccount">Remover Conta</string>
+    <string name="repeatPassword">Confirmar palavra-passe:</string>
+    <string name="changePassword">Alterar palavra-passe</string>
+    <string name="birthday">Data de nascimento:</string>
+    <string name="back">Retroceder</string>
 </resources>
