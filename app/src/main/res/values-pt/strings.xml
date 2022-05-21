@@ -20,4 +20,9 @@
     <string name="changePassword">Alterar palavra-passe</string>
     <string name="birthday">Data de nascimento:</string>
     <string name="back">Retroceder</string>
+    <string name="passwordConfirDots">Confirmar palavra-passe:</string>
+    <string name="userDots">Utilizador:</string>
+    <string name="dateDots">Data:</string>
+    <string name="birthDateDots">Data de nascimento:</string>
+    <string name="register">Registar</string>
 </resources>
