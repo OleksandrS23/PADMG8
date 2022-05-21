@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:background="@drawable/list_item"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:elevation="10dp"
+    android:padding="0dp"
+    android:layout_height="wrap_content">
+
+    <ImageView
+        android:id="@+id/history_list_item_image_iv"
+        android:layout_width="80dp"
+        android:layout_height="70dp"
+        android:layout_margin="10dp"
+        android:layout_weight="2"
+        android:src="@drawable/ic_panorama_solid"/>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_weight="5"
+        android:orientation="vertical">
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/history_list_item_distance_tv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/black"
+                android:textSize="15dp"
+                android:textStyle="bold"
+                android:paddingHorizontal="2dp"
+                android:text="352m"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/black"
+                android:textSize="25dp"
+                android:textStyle="bold"
+                android:layout_marginHorizontal="2dp"
+                android:text="•"/>
+            <TextView
+                android:id="@+id/history_list_item_duration_tv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/black"
+                android:textSize="15dp"
+                android:textStyle="bold"
+                android:paddingHorizontal="2dp"
+                android:text="50seg" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/history_list_item_starttime_tv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/gray"
+            android:textSize="12dp"
+            android:padding="2dp"
+            android:text="31jan, 22h13" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/history_list_item_price_tv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:padding="10dp"
+        android:layout_weight="1"
+        android:textColor="@color/black"
+        android:textStyle="bold"
+        android:textSize="20dp"
+        android:text="1.55€"/>
+
+</LinearLayout>
