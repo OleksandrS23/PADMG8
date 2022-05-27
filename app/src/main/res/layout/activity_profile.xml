@@ -10,150 +10,70 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-    <LinearLayout
-        android:id="@+id/user_top_ll"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:padding="15dp"
-        app:layout_constraintTop_toTopOf="parent">
+        <LinearLayout
+            android:id="@+id/user_top_ll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="15dp"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:contentDescription="@string/back"
+                android:layout_width="30sp"
+                android:layout_height="30sp"
+                android:src="@drawable/ic_arrow_left_solid" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="20dp"
+                android:text="@string/profile"
+                android:textColor="@color/black"
+                android:textSize="20sp" />
+
+        </LinearLayout>
 
         <ImageView
-            android:contentDescription="@string/back"
-            android:layout_width="30sp"
-            android:layout_height="30sp"
-            android:src="@drawable/ic_arrow_left_solid" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:layout_marginLeft="20dp"
-            android:text="@string/profile"
-            android:textColor="@color/black"
-            android:textSize="20sp" />
-
-    </LinearLayout>
-
-    <ImageView
-        android:contentDescription="@string/profile"
-        android:id="@+id/profile_photo_iv"
-        android:layout_width="100dp"
-        android:layout_height="100dp"
-        android:layout_marginTop="30dp"
-        android:src="@drawable/ic_image_solid"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/user_top_ll" />
-
-    <LinearLayout
-        android:id="@+id/profile_data_ll"
-        android:layout_width="match_parent"
-        android:layout_marginHorizontal="40dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="50dp"
-        android:orientation="vertical"
-        app:layout_constraintTop_toBottomOf="@+id/profile_photo_iv">
+            android:contentDescription="@string/profile"
+            android:id="@+id/profile_photo_iv"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:layout_marginTop="30dp"
+            android:src="@drawable/ic_image_solid"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/user_top_ll" />
 
         <LinearLayout
+            android:id="@+id/profile_data_ll"
             android:layout_width="match_parent"
+            android:layout_marginHorizontal="40dp"
             android:layout_height="wrap_content"
-            android:layout_marginVertical="15dp"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:textColor="@color/gray"
-                android:gravity="center"
-                android:text="@string/username"
-                android:textSize="18sp" />
-
-            <EditText
-                android:id="@+id/profile_username_et"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginVertical="5dp"
-                android:background="@drawable/border" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginVertical="15dp"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:textColor="@color/gray"
-                android:gravity="center"
-                android:text="@string/email"
-                android:textSize="18sp" />
-
-            <EditText
-                android:id="@+id/profile_email_et"
-                android:inputType="textEmailAddress"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginVertical="5dp"
-                android:background="@drawable/border" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginVertical="15dp"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:textColor="@color/gray"
-                android:gravity="center"
-                android:text="@string/birthday"
-                android:textSize="18sp" />
-
-            <EditText
-                android:id="@+id/profile_birthday_et"
-                android:inputType="date"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginVertical="5dp"
-                android:background="@drawable/border" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/profile_password_ll"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginVertical="15dp"
+            android:layout_marginTop="50dp"
             android:orientation="vertical"
-            android:background="@drawable/border"
-            android:padding="10dp">
+            app:layout_constraintTop_toBottomOf="@+id/profile_photo_iv">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="30dp"
-                android:orientation="horizontal"
-                android:gravity="fill_horizontal">
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_weight="7"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/black"
-                    android:gravity="center"
-                    android:text="@string/changePassword"
-                    android:textSize="20sp" />
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="15dp"
+                android:orientation="vertical">
 
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/profile_buttonOpenPassword_btn"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:background="@drawable/button_outline"
-                    android:textColor="@color/blueA"
-                    android:onClick="openChangePassword"
-                    android:text="@string/plus"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:textColor="@color/gray"
+                    android:gravity="center"
+                    android:text="@string/username"
+                    android:textSize="18sp" />
+
+                <EditText
+                    android:id="@+id/profile_username_et"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginVertical="5dp"
+                    android:background="@drawable/border" />
             </LinearLayout>
 
             <LinearLayout
@@ -167,17 +87,16 @@
                     android:layout_height="match_parent"
                     android:textColor="@color/gray"
                     android:gravity="center"
-                    android:text="@string/passwordDots"
-                    android:layout_marginVertical="5dp"
+                    android:text="@string/email"
                     android:textSize="18sp" />
 
                 <EditText
-                    android:id="@+id/profile_password_et"
-                    android:inputType="textPassword"
+                    android:id="@+id/profile_email_et"
+                    android:inputType="textEmailAddress"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginVertical="5dp"
                     android:background="@drawable/border" />
-
             </LinearLayout>
 
             <LinearLayout
@@ -191,52 +110,134 @@
                     android:layout_height="match_parent"
                     android:textColor="@color/gray"
                     android:gravity="center"
-                    android:text="@string/repeatPassword"
+                    android:text="@string/birthday"
                     android:textSize="18sp" />
 
                 <EditText
-                    android:id="@+id/profile_passwordRep_et"
-                    android:inputType="textPassword"
+                    android:id="@+id/profile_birthday_et"
+                    android:inputType="date"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginVertical="5dp"
                     android:background="@drawable/border" />
 
             </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/profile_password_ll"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginVertical="15dp"
+                android:orientation="vertical"
+                android:background="@drawable/border"
+                android:padding="10dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="30dp"
+                    android:orientation="horizontal"
+                    android:gravity="fill_horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="7"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/black"
+                        android:gravity="center"
+                        android:text="@string/changePassword"
+                        android:textSize="20sp" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/profile_buttonOpenPassword_btn"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:background="@drawable/button_outline"
+                        android:textColor="@color/blueA"
+                        android:onClick="openChangePassword"
+                        android:text="@string/plus" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginVertical="15dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:textColor="@color/gray"
+                        android:gravity="center"
+                        android:text="@string/passwordDots"
+                        android:layout_marginVertical="5dp"
+                        android:textSize="18sp" />
+
+                    <EditText
+                        android:id="@+id/profile_password_et"
+                        android:inputType="textPassword"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/border" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginVertical="15dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:textColor="@color/gray"
+                        android:gravity="center"
+                        android:text="@string/repeatPassword"
+                        android:textSize="18sp" />
+
+                    <EditText
+                        android:id="@+id/profile_passwordRep_et"
+                        android:inputType="textPassword"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="5dp"
+                        android:background="@drawable/border" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_marginHorizontal="40dp"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="15dp"
+            app:layout_constraintTop_toBottomOf="@+id/profile_data_ll"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/button"
+                android:backgroundTint="@color/blueA"
+                android:textColor="@color/white"
+                android:layout_marginVertical="5dp"
+                android:textSize="20sp"
+                android:text="@string/save" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/button"
+                android:backgroundTint="@color/red"
+                android:textColor="@color/white"
+                android:layout_marginVertical="5dp"
+                android:textSize="20sp"
+                android:text="@string/deleteAccount" />
 
         </LinearLayout>
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_marginHorizontal="40dp"
-        android:layout_height="wrap_content"
-        android:layout_marginVertical="15dp"
-        app:layout_constraintTop_toBottomOf="@+id/profile_data_ll"
-        android:gravity="center"
-        android:orientation="vertical">
-
-        <androidx.appcompat.widget.AppCompatButton
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/button"
-            android:backgroundTint="@color/blueA"
-            android:textColor="@color/white"
-            android:layout_marginVertical="5dp"
-            android:textSize="20sp"
-            android:text="@string/save" />
-
-        <androidx.appcompat.widget.AppCompatButton
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/button"
-            android:backgroundTint="@color/red"
-            android:textColor="@color/white"
-            android:layout_marginVertical="5dp"
-            android:textSize="20sp"
-            android:text="@string/deleteAccount" />
-
-    </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>
