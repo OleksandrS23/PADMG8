@@ -25,4 +25,7 @@
     <string name="dateDots">Data:</string>
     <string name="birthDateDots">Data de nascimento:</string>
     <string name="register">Registar</string>
+    <string name="title_activity_rote">Atividade de Rota</string>
+    <string name="hello_blank_fragment">Fragment Olá Branco</string>
+    <string name="title_activity_maps">Atividade de Mapa</string>
 </resources>
