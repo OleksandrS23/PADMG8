@@ -25,4 +25,8 @@
     <string name="deleteAccount">Delete Account</string>
     <string name="back">Go back</string>
     <string name="plus" translatable="false">+</string>
+    <string name="title_activity_rote">Rote Activity</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="title_activity_maps">Maps Activity</string>
 </resources>
