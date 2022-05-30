@@ -25,4 +25,14 @@
     <string name="deleteAccount">Delete Account</string>
     <string name="back">Go back</string>
     <string name="plus" translatable="false">+</string>
+    <string name="preference_file_key">preference_file_key</string>
+    <string name="error">Error</string>
+    <string name="emailWrongFormat">Email with wrong format</string>
+    <string name="ok">Ok</string>
+    <string name="pwNotSafe">Password is not safe</string>
+    <string name="WrongPassword">Wrong email or password</string>
+    <string name="authSuccess">Auth Success</string>
+    <string name="notFound">User Not Found</string>
+    <string name="passwordInvalid">The password is not safe or not match</string>
+    <string name="registredSucc">Registration succeeded</string>
 </resources>
