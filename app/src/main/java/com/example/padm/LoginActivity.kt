@@ -28,7 +28,7 @@ class LoginActivity : AppCompatActivity() {
 
         val login = sharedPref.getBoolean("auth",false);
         if(login){
-            val intent = Intent(this@LoginActivity, MainActivity::class.java)
+            val intent = Intent(this@LoginActivity, ProfileActivity::class.java)
             startActivityForResult(intent,2)
         }
     }
@@ -46,8 +46,7 @@ class LoginActivity : AppCompatActivity() {
                         if (task.isSuccessful) {
                             sharedPref.edit().putBoolean("auth",true).commit()
                             Toast.makeText(this,getString(R.string.authSuccess), Toast.LENGTH_SHORT).show()
-                            val intent = Intent(this@LoginActivity, MainActivity::class.java)
-                            //intent.putExtra("name",this.name)
+                            val intent = Intent(this@LoginActivity, ProfileActivity::class.java)
                             startActivityForResult(intent,2)
                         } else {
                             findViewById<TextView>(R.id.login_wrongPw_tv).visibility = View.VISIBLE
