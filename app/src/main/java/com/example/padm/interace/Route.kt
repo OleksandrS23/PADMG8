@@ -10,7 +10,7 @@ interface Route {
     @GET("/rotes")
     fun getAllRoutes(@Query("page") page: Int, @Query("perPage") perPage: Int): Call<List<Route>>
 
-    @GET("/rotes/:id")
+    @GET("/rotes/{id}")
     fun getRoute(@Path("id") id: String): Call<Route>
 
     @POST("/rotes")

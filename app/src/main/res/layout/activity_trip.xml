@@ -79,6 +79,7 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
                     <TextView
+                        android:id="@+id/trip_vehicle_frame"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textColor="@color/black"
@@ -86,6 +87,7 @@
                         android:layout_margin="3dp"
                         android:text="XXXXXX" />
                     <TextView
+                        android:id="@+id/trip_vehicle_type"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textColor="@color/black"
@@ -93,6 +95,7 @@
                         android:layout_margin="3dp"
                         android:text="YYYYYYY" />
                     <TextView
+                        android:id="@+id/trip_vehicle_price"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textColor="@color/black"
@@ -132,6 +135,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/startTime"/>
                     <TextView
+                        android:id="@+id/trip_start_tv"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textColor="@color/black"
@@ -150,6 +154,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/distance"/>
                     <TextView
+                        android:id="@+id/trip_distance_tv"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textColor="@color/black"
@@ -173,6 +178,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/endTime"/>
                 <TextView
+                    android:id="@+id/trip_end_tv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="@color/black"
@@ -191,6 +197,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/price"/>
                 <TextView
+                    android:id="@+id/trip_cost_tv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="@color/black"
@@ -209,6 +216,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/duration"/>
                 <TextView
+                    android:id="@+id/trip_duration_tv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="@color/black"
