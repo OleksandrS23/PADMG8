@@ -1,0 +1,17 @@
+package com.example.padm.models.retrofit
+
+import com.google.gson.annotations.SerializedName
+
+data class User(
+    @SerializedName("id")
+    var id: String,
+
+    @SerializedName("admin")
+    var admin: Boolean,
+
+    @SerializedName("name")
+    var name: String,
+
+    @SerializedName("email")
+    var email: String,
+)
