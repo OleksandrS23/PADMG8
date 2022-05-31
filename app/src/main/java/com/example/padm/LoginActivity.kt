@@ -10,14 +10,24 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import com.example.padm.models.retrofit.AuthRequest
+import com.example.padm.models.retrofit.AuthResponse
+import com.example.padm.utils.ApiClient
+import com.example.padm.utils.ApiSessionManager
 import com.example.padm.utils.DataUtils
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.ktx.auth
 import com.google.firebase.ktx.Firebase
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 
 class LoginActivity : AppCompatActivity() {
 
     private lateinit var auth: FirebaseAuth
+
+    private lateinit var sessionManager: ApiSessionManager
+    private lateinit var apiClient: ApiClient
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,11 +36,20 @@ class LoginActivity : AppCompatActivity() {
 
         val sharedPref = DataUtils.getSharedPreferences(this)
 
-        val login = sharedPref.getBoolean("auth",false);
+        apiClient = ApiClient()
+        sessionManager = ApiSessionManager(baseContext)
+
+        if(sessionManager.fetchAuthToken() !== null){
+            val intent = Intent(this@LoginActivity, UserActivity::class.java)
+            startActivity(intent)
+            finish()
+        }
+
+        /*val login = sharedPref.getBoolean("auth",false);
         if(login){
             val intent = Intent(this@LoginActivity, MainActivity::class.java)
             startActivityForResult(intent,2)
-        }
+        }*/
     }
 
     fun doLogin(view: View) {
@@ -41,21 +60,42 @@ class LoginActivity : AppCompatActivity() {
 
         if(Validations().isValidString(email)) {
             if(password.length>=6 && Validations().isValidPassword(password)){
-                auth.signInWithEmailAndPassword(email, password)
-                    .addOnCompleteListener(this) { task ->
-                        if (task.isSuccessful) {
-                            sharedPref.edit().putBoolean("auth",true).commit()
-                            Toast.makeText(this,getString(R.string.authSuccess), Toast.LENGTH_SHORT).show()
-                            val intent = Intent(this@LoginActivity, MainActivity::class.java)
-                            //intent.putExtra("name",this.name)
-                            startActivityForResult(intent,2)
-                        } else {
+                //FIRST: GET TOKEN OUR API
+                apiClient.getApiService().login(AuthRequest(email, password))
+                    .enqueue(object : Callback<AuthResponse> {
+                        override fun onFailure(call: Call<AuthResponse>, t: Throwable) {
                             findViewById<TextView>(R.id.login_wrongPw_tv).visibility = View.VISIBLE
-                            Toast.makeText(this,getString(R.string.WrongPassword), Toast.LENGTH_SHORT).show()
+                            Toast.makeText(this@LoginActivity,getString(R.string.WrongPassword), Toast.LENGTH_SHORT).show()
                         }
-                    }
-            }
-            else{
+
+                        override fun onResponse(call: Call<AuthResponse>, response: Response<AuthResponse>) {
+                            val loginResponse = response.body()
+
+                            if (loginResponse != null) {
+                                sessionManager.saveAuthToken(loginResponse.token)
+                                //SECOND: AUTH TROUGH FIREBASE
+                                auth.signInWithEmailAndPassword(email, password)
+                                    .addOnCompleteListener(this@LoginActivity) { task ->
+                                        if (task.isSuccessful) {
+                                            sharedPref.edit().putBoolean("auth",true).commit()
+                                            Toast.makeText(this@LoginActivity,getString(R.string.authSuccess), Toast.LENGTH_SHORT).show()
+                                            val intent = Intent(this@LoginActivity, ProfileActivity::class.java)
+                                            //intent.putExtra("name",this.name)
+                                            startActivityForResult(intent,2)
+                                            finish()
+                                        } else {
+                                            findViewById<TextView>(R.id.login_wrongPw_tv).visibility = View.VISIBLE
+                                            Toast.makeText(this@LoginActivity,getString(R.string.WrongPassword), Toast.LENGTH_SHORT).show()
+                                        }
+                                    }
+                            } else {
+                                findViewById<TextView>(R.id.login_wrongPw_tv).visibility = View.VISIBLE
+                                Toast.makeText(this@LoginActivity,getString(R.string.WrongPassword), Toast.LENGTH_SHORT).show()
+                            }
+                        }
+                    })
+        }
+        else{
                 findViewById<TextView>(R.id.login_wrongPw_tv).visibility = View.VISIBLE
             }
         }

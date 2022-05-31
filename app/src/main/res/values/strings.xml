@@ -35,4 +35,5 @@
     <string name="notFound">User Not Found</string>
     <string name="passwordInvalid">The password is not safe or not match</string>
     <string name="registredSucc">Registration succeeded</string>
+    <string name="sessionExpired">Session Expired</string>
 </resources>
