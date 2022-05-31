@@ -43,7 +43,7 @@ class HistoryActivity : AppCompatActivity() {
                     if(responseHistory != null){
                         var firstLevelAdapter = ArrayList<LevelOneRV>()
                         responseHistory.forEach{ h ->
-                            var secondLevel = LevelTwoRV(h.id, "", "20km", "20seg", h.createdAt.toString(), "14€")
+                            var secondLevel = LevelTwoRV(h.id, "", "20km", "20seg", h.initialDateRote.toString(), "14€")
                             var find = firstLevelAdapter.firstOrNull { it.day === ("" + h.day + "-" + h.month + "-" + h.year)}
                             if(find != null){
                                 find.history.add(secondLevel)
