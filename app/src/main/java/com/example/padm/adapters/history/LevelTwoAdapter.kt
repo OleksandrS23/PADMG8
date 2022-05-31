@@ -1,16 +1,19 @@
 package com.example.padm.adapters.history
 
-import android.util.Log
+import android.app.Activity
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.padm.R
+import com.example.padm.TripActivity
+
 
 class LevelTwoAdapter(private val dataSet:ArrayList<LevelTwoRV>) : RecyclerView.Adapter<LevelTwoAdapter.LevelTwoHolder>() {
 
-    class LevelTwoHolder(view: View) : RecyclerView.ViewHolder(view) {
+    class LevelTwoHolder(private val view: View) : RecyclerView.ViewHolder(view) {
         val distance = itemView.findViewById(R.id.history_list_item_distance_tv) as TextView
         val duration = itemView.findViewById(R.id.history_list_item_duration_tv) as TextView
         val startTime = itemView.findViewById(R.id.history_list_item_starttime_tv) as  TextView
@@ -22,7 +25,9 @@ class LevelTwoAdapter(private val dataSet:ArrayList<LevelTwoRV>) : RecyclerView.
             startTime.text = star
             price.text = pric
             itemView.setOnClickListener {
-                Log.d("CLICK", "GO TO " + id)
+                val intent = Intent(view.context, TripActivity::class.java)
+                intent.putExtra("id",id)
+                (view.context as Activity).startActivityForResult(intent, 1)
             }
         }
     }
