@@ -10,6 +10,9 @@ data class Route(
     @SerializedName("year")
     val year: Int,
 
+    @SerializedName("month")
+    val month: Int,
+
     @SerializedName("day")
     val day: Int,
 

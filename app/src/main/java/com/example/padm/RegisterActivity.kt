@@ -45,7 +45,7 @@ class RegisterActivity : AppCompatActivity() {
         if(Validations().isValidString(email)) {
             if (password.length>=6 && Validations().isValidPassword(password) && password == passwordConfirm) {
                 //FIRST: GET TOKEN OUR API
-                apiClient.getApiService().register(RegisterRequest(email, name, password))
+                apiClient.getApiService(baseContext).register(RegisterRequest(email, name, password))
                     .enqueue(object : Callback<User> {
                         override fun onFailure(call: Call<User>, t: Throwable) {
                             Toast.makeText(baseContext, "Register failed.",
