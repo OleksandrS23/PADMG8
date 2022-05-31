@@ -29,7 +29,7 @@ class ProfileActivity : AppCompatActivity() {
         var email = findViewById<EditText>(R.id.profile_email_et)
         var username = findViewById<EditText>(R.id.profile_username_et)
 
-        apiClient.getApiService().login(token = "Bearer ${sessionManager.fetchAuthToken()}")
+        apiClient.getApiService(baseContext).login(token = "Bearer ${sessionManager.fetchAuthToken()}")
             .enqueue(object : Callback<User> {
                 override fun onFailure(call: Call<User>, t: Throwable) {
                     Log.d("LOGIN-ERROR", call.toString())

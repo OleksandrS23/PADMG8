@@ -61,7 +61,7 @@ class LoginActivity : AppCompatActivity() {
         if(Validations().isValidString(email)) {
             if(password.length>=6 && Validations().isValidPassword(password)){
                 //FIRST: GET TOKEN OUR API
-                apiClient.getApiService().login(AuthRequest(email, password))
+                apiClient.getApiService(baseContext).login(AuthRequest(email, password))
                     .enqueue(object : Callback<AuthResponse> {
                         override fun onFailure(call: Call<AuthResponse>, t: Throwable) {
                             findViewById<TextView>(R.id.login_wrongPw_tv).visibility = View.VISIBLE
