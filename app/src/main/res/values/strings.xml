@@ -25,6 +25,14 @@
     <string name="deleteAccount">Delete Account</string>
     <string name="back">Go back</string>
     <string name="plus" translatable="false">+</string>
+    <string name="trip">Trip</string>
+    <string name="frame">Frame:</string>
+    <string name="capacity">Capacity</string>
+    <string name="price">Price:</string>
+    <string name="startTime">Start Time:</string>
+    <string name="distance">Distance:</string>
+    <string name="endTime">End time:</string>
+    <string name="duration">Duration:</string>
     <string name="preference_file_key">preference_file_key</string>
     <string name="error">Error</string>
     <string name="emailWrongFormat">Email with wrong format</string>
