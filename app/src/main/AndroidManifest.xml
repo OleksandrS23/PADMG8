@@ -14,6 +14,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.PADM">
         <activity
+            android:name=".TripActivity"
+            android:exported="true" />
+        <activity
             android:name=".HistoryActivity"
             android:exported="false" />
         <activity
