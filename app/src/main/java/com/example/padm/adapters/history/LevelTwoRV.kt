@@ -1,9 +1,8 @@
 package com.example.padm.adapters.history
 
-import android.media.Image
-
 data class LevelTwoRV(
-    val image: Image,
+    val id: String,
+    val imageUrl: String,
     val distance: String,
     val duration: String,
     val startTime: String,
