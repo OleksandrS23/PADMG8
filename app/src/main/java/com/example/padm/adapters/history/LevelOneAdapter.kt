@@ -7,29 +7,30 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.padm.R
 
-class LevelOneAdapter(private val dataSet:ArrayList<LevelOneRV>) : RecyclerView.Adapter<LevelOneAdapter.ViewHolder>() {
+class LevelOneAdapter(private val dataSet:ArrayList<LevelOneRV>) : RecyclerView.Adapter<LevelOneAdapter.LevelOneHolder>() {
 
-    class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val day: TextView
-        val items: RecyclerView
+    class LevelOneHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val day = itemView.findViewById(R.id.list_multilevel_title_tv) as TextView
+        val items = itemView.findViewById(R.id.list_multilevel_items_rv) as RecyclerView
 
-        init {
-            day = view.findViewById(R.id.list_multilevel_title_tv)
-            items = view.findViewById(R.id.list_multilevel_items_rv)
+        fun bind(dayINP: String, adapt: LevelTwoAdapter){
+            day.text = dayINP
+            items.adapter = adapt
         }
     }
 
-    override fun onCreateViewHolder(viewGroup: ViewGroup, viewType: Int): ViewHolder {
+    override fun onCreateViewHolder(viewGroup: ViewGroup, viewType: Int): LevelOneHolder {
         val view = LayoutInflater.from(viewGroup.context)
             .inflate(R.layout.list_multilevel, viewGroup, false)
 
-        return ViewHolder(view)
+        return LevelOneHolder(view)
     }
 
-    override fun onBindViewHolder(viewHolder: ViewHolder, position: Int) {
-        viewHolder.day.text = dataSet[position].day
-        var itemsAdapter = LevelTwoAdapter(dataSet[position].history)
-        viewHolder.items.adapter = itemsAdapter
+    override fun onBindViewHolder(viewHolder: LevelOneHolder, position: Int) {
+        viewHolder.bind(
+            dataSet[position].day,
+            LevelTwoAdapter(dataSet[position].history)
+        )
     }
 
     // Return the size of your dataset (invoked by the layout manager)

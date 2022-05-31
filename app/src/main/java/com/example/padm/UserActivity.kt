@@ -30,7 +30,7 @@ class UserActivity : AppCompatActivity() {
     fun getUserName(){
         var username = findViewById<TextView>(R.id.user_username_tv)
 
-        apiClient.getApiService().login(token = "Bearer ${sessionManager.fetchAuthToken()}")
+        apiClient.getApiService(baseContext).login(token = "Bearer ${sessionManager.fetchAuthToken()}")
             .enqueue(object : Callback<User> {
                 override fun onFailure(call: Call<User>, t: Throwable) {
                     sessionManager.clearAuthToken()
