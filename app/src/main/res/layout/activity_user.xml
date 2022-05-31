@@ -45,7 +45,7 @@
         android:gravity="center"
         android:layout_margin="10dp"
         android:textColor="@color/black"
-        android:text="PEDRO SOUSA"
+        android:text="NOME"
         app:layout_constraintTop_toBottomOf="@+id/user_photo_iv" />
 
     <LinearLayout
@@ -61,7 +61,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginVertical="15dp"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:onClick="goToProfile">
 
             <com.makeramen.roundedimageview.RoundedImageView
                 android:layout_width="30dp"
@@ -87,7 +88,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginVertical="15dp"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:onClick="goToHistory">
 
             <com.makeramen.roundedimageview.RoundedImageView
                 android:layout_width="30dp"
@@ -113,7 +115,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginVertical="15dp"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:onClick="goToWallet">
 
             <com.makeramen.roundedimageview.RoundedImageView
                 android:layout_width="30dp"
@@ -145,6 +148,7 @@
         android:minHeight="48dp"
         android:text="@string/logout"
         android:textSize="20dp"
-        app:layout_constraintBottom_toBottomOf="parent" />
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:onClick="doLogout"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
