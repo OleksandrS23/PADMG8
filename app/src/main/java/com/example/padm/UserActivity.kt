@@ -4,6 +4,7 @@ import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
+import android.view.View
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
@@ -43,7 +44,6 @@ class UserActivity : AppCompatActivity() {
                     val responseLogin = response.body()
                     if(responseLogin != null){
                         username.setText(responseLogin.name)
-                        Log.d("LOGIN-SUCCESS", responseLogin.name)
                     }else{
                         sessionManager.clearAuthToken()
                         Toast.makeText(this@UserActivity,getString(R.string.sessionExpired), Toast.LENGTH_SHORT).show()
@@ -53,6 +53,26 @@ class UserActivity : AppCompatActivity() {
                     }
                 }
             })
+    }
+
+    fun doLogout(view: View) {
+        sessionManager.clearAuthToken()
+        val intent = Intent(this@UserActivity, LoginActivity::class.java)
+        startActivity(intent)
+        finish()
+    }
+
+    fun goToProfile(view: View) {
+        val intent = Intent(this@UserActivity, ProfileActivity::class.java)
+        startActivity(intent)
+    }
+    fun goToHistory(view: View) {
+        val intent = Intent(this@UserActivity, HistoryActivity::class.java)
+        startActivity(intent)
+    }
+    fun goToWallet(view: View) {
+        /*val intent = Intent(this@UserActivity, WalletActivity::class.java)
+        startActivity(intent)*/
     }
 
 }

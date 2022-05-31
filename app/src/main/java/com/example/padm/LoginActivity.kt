@@ -79,7 +79,7 @@ class LoginActivity : AppCompatActivity() {
                                         if (task.isSuccessful) {
                                             sharedPref.edit().putBoolean("auth",true).commit()
                                             Toast.makeText(this@LoginActivity,getString(R.string.authSuccess), Toast.LENGTH_SHORT).show()
-                                            val intent = Intent(this@LoginActivity, ProfileActivity::class.java)
+                                            val intent = Intent(this@LoginActivity, UserActivity::class.java)
                                             //intent.putExtra("name",this.name)
                                             startActivityForResult(intent,2)
                                             finish()
