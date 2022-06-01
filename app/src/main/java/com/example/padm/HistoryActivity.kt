@@ -1,6 +1,5 @@
 package com.example.padm
 
-import android.media.Image
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
@@ -12,10 +11,14 @@ import com.example.padm.adapters.history.LevelTwoRV
 import com.example.padm.models.retrofit.Route
 import com.example.padm.utils.ApiClient
 import com.example.padm.utils.ApiSessionManager
+import com.example.padm.utils.DateFormat.Companion.getComplete
+import com.example.padm.utils.DateFormat.Companion.getDay
+import com.example.padm.utils.TripDataFormat.Companion.getCost
+import com.example.padm.utils.TripDataFormat.Companion.getDistance
+import com.example.padm.utils.TripDataFormat.Companion.getDuration
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
-import java.util.logging.Level
 
 class HistoryActivity : AppCompatActivity() {
     private lateinit var sessionManager: ApiSessionManager
@@ -43,12 +46,12 @@ class HistoryActivity : AppCompatActivity() {
                     if(responseHistory != null){
                         var firstLevelAdapter = ArrayList<LevelOneRV>()
                         responseHistory.forEach{ h ->
-                            var secondLevel = LevelTwoRV(h.id, "", "20km", "20seg", h.initialDateRote.toString(), "14€")
-                            var find = firstLevelAdapter.firstOrNull { it.day === ("" + h.day + "-" + h.month + "-" + h.year)}
+                            var secondLevel = LevelTwoRV(h.id, "",  getDistance(h.distance ?: 0, this@HistoryActivity), getDuration(h.duration ?: 0, this@HistoryActivity), getComplete(h.initialDateRote), getCost(h.cost ?: 0, this@HistoryActivity))
+                            var find = firstLevelAdapter.firstOrNull { it.day === getDay(h.initialDateRote) }
                             if(find != null){
                                 find.history.add(secondLevel)
                             }else{
-                                var new = LevelOneRV("" + h.day + "-" + h.month + "-" + h.year, arrayListOf(secondLevel))
+                                var new = LevelOneRV(getDay(h.initialDateRote), arrayListOf(secondLevel))
                                 firstLevelAdapter.add(new)
                             }
                         }

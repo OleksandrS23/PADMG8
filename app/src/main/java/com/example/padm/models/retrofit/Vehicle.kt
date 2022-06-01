@@ -6,7 +6,7 @@ data class Vehicle(
     @SerializedName("_id")
     val id: String,
 
-    @SerializedName("year")
+    @SerializedName("nQuadro")
     val nQuadro: String,
 
     @SerializedName("tipo")
