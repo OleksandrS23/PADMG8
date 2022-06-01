@@ -12,16 +12,15 @@ import java.util.*
 
 class DatePickerFragment : DialogFragment(), DatePickerDialog.OnDateSetListener {
     public lateinit var result: TextView
+    val c = Calendar.getInstance()
+    public var year = c.get(Calendar.YEAR)
+    public var month = c.get(Calendar.MONTH)
+    public var day = c.get(Calendar.DAY_OF_MONTH)
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-        val c = Calendar.getInstance()
-        val year = c.get(Calendar.YEAR)
-        val month = c.get(Calendar.MONTH)
-        val day = c.get(Calendar.DAY_OF_MONTH)
-
         return DatePickerDialog(requireActivity(), this, year, month, day)
     }
 
     override fun onDateSet(view: DatePicker, year: Int, month: Int, day: Int) {
-        result.text = day.toString() + "-" + (month + 1).toString() + "-" + year.toString()
+        result.text = year.toString() + "-" + (month + 1).toString() + "-" + day.toString()
     }
 }
