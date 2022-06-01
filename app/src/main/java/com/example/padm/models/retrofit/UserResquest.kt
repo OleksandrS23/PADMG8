@@ -9,6 +9,9 @@ data class UserResquest(
     @SerializedName("email")
     var email: String,
 
+    @SerializedName("date")
+    var birthday: String,
+
     @SerializedName("password")
     var password: String? = null,
 )
