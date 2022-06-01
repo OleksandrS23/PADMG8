@@ -25,8 +25,32 @@
     <string name="deleteAccount">Delete Account</string>
     <string name="back">Go back</string>
     <string name="plus" translatable="false">+</string>
-    <string name="title_activity_rote">Rote Activity</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
-    <string name="title_activity_maps">Maps Activity</string>
+    <string name="trip">Trip</string>
+    <string name="frame">Frame:</string>
+    <string name="capacity">Capacity:</string>
+    <string name="price">Price:</string>
+    <string name="startTime">Start Time:</string>
+    <string name="distance">Distance:</string>
+    <string name="endTime">End time:</string>
+    <string name="duration">Duration:</string>
+    <string name="preference_file_key">preference_file_key</string>
+    <string name="error">Error</string>
+    <string name="emailWrongFormat">Email with wrong format</string>
+    <string name="ok">Ok</string>
+    <string name="pwNotSafe">Password is not safe</string>
+    <string name="WrongPassword">Wrong email or password</string>
+    <string name="authSuccess">Auth Success</string>
+    <string name="notFound">User Not Found</string>
+    <string name="passwordInvalid">The password is not safe or not match</string>
+    <string name="registredSucc">Registration succeeded</string>
+    <string name="sessionExpired">Session Expired</string>
+    <string name="sec">sec</string>
+    <string name="min">min</string>
+    <string name="km">km</string>
+    <string name="h">h</string>
+    <string name="currency">euro</string>
+    <string name="currencySymbol">€</string>
+    <string name="m">m</string>
+    <string name="editProfileSuccess">Profile edited successfully</string>
+    <string name="editProfileError">Profile edit error!</string>
 </resources>

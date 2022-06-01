@@ -22,6 +22,7 @@
         android:backgroundTint="@color/blueA"
         android:text="@string/register"
         android:background="@drawable/border"
+        android:onClick="doRegister"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="parent"
