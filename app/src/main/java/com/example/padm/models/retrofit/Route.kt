@@ -20,8 +20,23 @@ data class Route(
     val finish: Boolean,
 
     @SerializedName("user")
-    val userId: String,
+    val user: User,
+
+    @SerializedName("vehicle")
+    val vehicle: Vehicle,
+
+    @SerializedName("distance")
+    val distance: Int?,
+
+    @SerializedName("duration")
+    val duration: Int?,
+
+    @SerializedName("cost")
+    val cost: Int?,
 
     @SerializedName("createdAt")
-    val createdAt: Date
+    val initialDateRote: Date,
+
+    @SerializedName("finalDateRote")
+    val finalDateRote: Date?
 )
