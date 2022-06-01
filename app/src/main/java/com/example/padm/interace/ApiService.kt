@@ -1,3 +1,3 @@
 package com.example.padm.interace
 
-interface ApiService: AuthService, Route
+interface ApiService: AuthService, Route, User

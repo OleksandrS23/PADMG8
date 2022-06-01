@@ -7,9 +7,13 @@ import android.util.TypedValue
 import android.view.View
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatButton
+import com.example.padm.models.retrofit.Route
 import com.example.padm.models.retrofit.User
+import com.example.padm.models.retrofit.UserResquest
 import com.example.padm.utils.ApiClient
 import com.example.padm.utils.ApiSessionManager
 import retrofit2.Call
@@ -25,7 +29,10 @@ class ProfileActivity : AppCompatActivity() {
         setContentView(R.layout.activity_profile)
         sessionManager = ApiSessionManager(baseContext)
         apiClient = ApiClient()
+        getProfile()
+    }
 
+    fun getProfile(){
         var email = findViewById<EditText>(R.id.profile_email_et)
         var username = findViewById<EditText>(R.id.profile_username_et)
 
@@ -47,11 +54,15 @@ class ProfileActivity : AppCompatActivity() {
 
     fun Float.toDips() = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, this, resources.displayMetrics);
 
-    fun openChangePassword(view: View) {
+    fun toggleChangePassword(view: View) {
         val passwordLayout = findViewById<LinearLayout>(R.id.profile_password_ll)
         val params = passwordLayout.layoutParams
         val button = findViewById<AppCompatButton>(R.id.profile_buttonOpenPassword_btn)
         if(params.height <= 0) {
+            var password = findViewById<EditText>(R.id.profile_password_et)
+            var password_rep = findViewById<EditText>(R.id.profile_passwordRep_et)
+            password.text = null
+            password_rep.text = null
             params.height = (50f).toDips().toInt();
             button.text = "+"
         }else{
@@ -61,8 +72,55 @@ class ProfileActivity : AppCompatActivity() {
         passwordLayout.layoutParams = params
     }
 
+    fun closeChangePassword(view: View) {
+        val passwordLayout = findViewById<LinearLayout>(R.id.profile_password_ll)
+        val params = passwordLayout.layoutParams
+        val button = findViewById<AppCompatButton>(R.id.profile_buttonOpenPassword_btn)
+        var password = findViewById<EditText>(R.id.profile_password_et)
+        var password_rep = findViewById<EditText>(R.id.profile_passwordRep_et)
+        password.text = null
+        password_rep.text = null
+        params.height = (50f).toDips().toInt();
+        button.text = "+"
+        passwordLayout.layoutParams = params
+    }
+
     fun goActivityUser(view: View) {
         val intent = Intent(this@ProfileActivity, UserActivity::class.java)
         startActivity(intent)
+    }
+
+    fun submit(view: View) {
+        var name = findViewById<EditText>(R.id.profile_username_et)
+        var email = findViewById<EditText>(R.id.profile_email_et)
+        var birthday = findViewById<EditText>(R.id.profile_birthday_et)
+        var password = findViewById<EditText>(R.id.profile_password_et)
+        var password_rep = findViewById<EditText>(R.id.profile_passwordRep_et)
+        var userRequest = UserResquest(name.text.toString(), email.text.toString())
+        if(password.text.toString() !== null){
+            if(password.text.toString() === password_rep.text.toString()){
+                userRequest = UserResquest(name.text.toString(), email.text.toString(), password.text.toString())
+            }
+        }
+        apiClient.getApiService(baseContext).updateProfile(userRequest)
+            .enqueue(object : Callback<User> {
+                override fun onFailure(call: Call<User>, t: Throwable) {
+                    Log.d("PROFILE", call.toString() + "||" + t.toString())
+                    Toast.makeText(baseContext, R.string.editProfileError,Toast.LENGTH_SHORT).show()
+                }
+
+                override fun onResponse(call: Call<User>, response: Response<User>) {
+                    val responseTrip = response.body()
+                    if(responseTrip != null){
+                        closeChangePassword(view)
+                        getProfile()
+                        Toast.makeText(baseContext, R.string.editProfileSuccess,Toast.LENGTH_SHORT).show()
+                        findViewById<ScrollView>(R.id.profile_scroll_sv).fullScroll(View.FOCUS_UP)
+                    }else{
+                        Log.d("PROFILE", call.toString() + "||" + response.toString())
+                        Toast.makeText(baseContext, R.string.editProfileError,Toast.LENGTH_SHORT).show()
+                    }
+                }
+            })
     }
 }

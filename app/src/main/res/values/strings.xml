@@ -51,4 +51,6 @@
     <string name="currency">euro</string>
     <string name="currencySymbol">€</string>
     <string name="m">m</string>
+    <string name="editProfileSuccess">Profile edited successfully</string>
+    <string name="editProfileError">Profile edit error!</string>
 </resources>
