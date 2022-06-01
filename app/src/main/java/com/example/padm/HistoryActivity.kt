@@ -46,7 +46,7 @@ class HistoryActivity : AppCompatActivity() {
                     if(responseHistory != null){
                         var firstLevelAdapter = ArrayList<LevelOneRV>()
                         responseHistory.forEach{ h ->
-                            var secondLevel = LevelTwoRV(h.id, "",  getDistance(h.distance ?: 0, this@HistoryActivity), getDuration(h.duration ?: 0, this@HistoryActivity), getComplete(h.initialDateRote), getCost(h.cost ?: 0, this@HistoryActivity))
+                            var secondLevel = LevelTwoRV(h.id, "",  getDistance(h.distance ?: 0, this@HistoryActivity), getDuration(h.duration ?: 0, this@HistoryActivity), getComplete(h.initialDateRote), getCost(h.cost ?: 0.0, this@HistoryActivity))
                             var find = firstLevelAdapter.firstOrNull { it.day === getDay(h.initialDateRote) }
                             if(find != null){
                                 find.history.add(secondLevel)
