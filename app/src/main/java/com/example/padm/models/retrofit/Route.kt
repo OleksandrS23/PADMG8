@@ -26,13 +26,13 @@ data class Route(
     val vehicle: Vehicle,
 
     @SerializedName("distance")
-    val distance: Number?,
+    val distance: Int?,
 
     @SerializedName("duration")
-    val duration: Number?,
+    val duration: Int?,
 
     @SerializedName("cost")
-    val cost: Number?,
+    val cost: Int?,
 
     @SerializedName("createdAt")
     val initialDateRote: Date,

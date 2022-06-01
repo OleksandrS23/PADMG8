@@ -34,4 +34,21 @@
     <string name="WrongPassword">Email ou Password incorreto</string>
     <string name="authSuccess">Autenticado com Sucesso</string>
     <string name="notFound">Utilizador não encontrado</string>
+    <string name="frame">Quadro:</string>
+    <string name="capacity">Capacidade:</string>
+    <string name="price">Preço:</string>
+    <string name="startTime">Data de início:</string>
+    <string name="distance">Distância:</string>
+    <string name="endTime">Data de fim:</string>
+    <string name="duration">Duração:</string>
+    <string name="passwordInvalid">A palavra-passe não é segura ou não corresponde</string>
+    <string name="registredSucc">Registo bem sucessido</string>
+    <string name="sessionExpired">Sessão expirada</string>
+    <string name="sec">seg</string>
+    <string name="min">min</string>
+    <string name="km">km</string>
+    <string name="h">h</string>
+    <string name="m">m</string>
+    <string name="currencySymbol">€</string>
+    <string name="currency">euro</string>
 </resources>
