@@ -41,6 +41,7 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:layout_margin="20dp"
+            android:elevation="3dp"
             android:background="@drawable/list_item"
             app:layout_constraintTop_toBottomOf="@+id/trip_top_ll">
             <ImageView
