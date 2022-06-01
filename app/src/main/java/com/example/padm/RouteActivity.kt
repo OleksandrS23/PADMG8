@@ -73,7 +73,7 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
         btnScanQRCode = findViewById(R.id.btnScanQRCode)
 
         btnScanQRCode.setOnClickListener {
-            val intentIntegrator = IntentIntegrator(this)
+            val intentIntegrator = IntentIntegrator(this@RouteActivity)
             intentIntegrator.setDesiredBarcodeFormats(listOf(IntentIntegrator.QR_CODE))
             intentIntegrator.initiateScan()
         }
@@ -179,7 +179,7 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
             pauseChronometer()
             costTrip = 0.0
 
-            val intent = Intent(this, HistoryActivity::class.java)
+            val intent = Intent(this@RouteActivity, HistoryActivity::class.java)
             startActivity(intent)
         }
 
@@ -245,8 +245,18 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
         return true
     }
 
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        setUpMap()
+    }
+
     private fun setUpMap(){
         //Ask for the permissions
+
         if(ActivityCompat.checkSelfPermission(this@RouteActivity,
                 android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this@RouteActivity, arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION),
