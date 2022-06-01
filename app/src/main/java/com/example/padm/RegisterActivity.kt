@@ -5,12 +5,14 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.EditText
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.padm.models.retrofit.User
-import com.example.padm.models.retrofit.RegisterRequest
+import com.example.padm.models.retrofit.UserResquest
 import com.example.padm.utils.ApiClient
 import com.example.padm.utils.ApiSessionManager
+import com.example.padm.utils.DatePickerFragment
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.ktx.auth
 import com.google.firebase.firestore.ktx.firestore
@@ -39,13 +41,15 @@ class RegisterActivity : AppCompatActivity() {
     fun doRegister(view: View) {
         var email = findViewById<EditText>(R.id.register_email_et).text.toString()
         var name = findViewById<EditText>(R.id.register_user_et).text.toString()
+        var date = findViewById<TextView>(R.id.register_date_et).text.toString()
         var password = findViewById<EditText>(R.id.register_password_et).text.toString()
         var passwordConfirm = findViewById<EditText>(R.id.register_passwordConfirm_et).text.toString()
 
+        Log.d("MEI","${email}, ${name}, ${date}, ${password}, ${passwordConfirm}")
         if(Validations().isValidString(email)) {
             if (password.length>=6 && Validations().isValidPassword(password) && password == passwordConfirm) {
                 //FIRST: GET TOKEN OUR API
-                apiClient.getApiService(baseContext).register(RegisterRequest(email, name, password))
+                apiClient.getApiService(baseContext).register(UserResquest(name, email, date,password))
                     .enqueue(object : Callback<User> {
                         override fun onFailure(call: Call<User>, t: Throwable) {
                             Toast.makeText(baseContext, "Register failed.",
@@ -92,5 +96,11 @@ class RegisterActivity : AppCompatActivity() {
             Toast.makeText(this,getString(R.string.emailWrongFormat), Toast.LENGTH_SHORT).show()
         }
 
+    }
+
+    fun showTimePickerDialog(view: View) {
+        val newFragment = DatePickerFragment()
+        newFragment.result = findViewById(R.id.register_date_et)
+        newFragment.show(supportFragmentManager, "datePicker")
     }
 }

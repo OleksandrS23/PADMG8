@@ -21,6 +21,14 @@ class DatePickerFragment : DialogFragment(), DatePickerDialog.OnDateSetListener 
     }
 
     override fun onDateSet(view: DatePicker, year: Int, month: Int, day: Int) {
-        result.text = year.toString() + "-" + (month + 1).toString() + "-" + day.toString()
+        var monthString = (month+1).toString()
+        var dayString = day.toString()
+        if(day<10){
+            dayString = "0${dayString}"
+        }
+        if(month<9){
+            monthString = "0${monthString}"
+        }
+        result.text = year.toString() + "-" + monthString + "-" + dayString
     }
 }
