@@ -26,7 +26,7 @@ class TripDataFormat {
                 return (second / 3600 / 60).toInt().toString() + context.getString(R.string.h)
         }
 
-        fun getCost(eur: Int?, context: Context): String{
+        fun getCost(eur: Double?, context: Context): String{
             if(eur == null)
                 return "-";
             else

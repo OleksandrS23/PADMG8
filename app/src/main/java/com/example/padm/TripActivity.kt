@@ -59,7 +59,7 @@ class TripActivity : AppCompatActivity() {
             })
     }
 
-    fun bindData(vehicle: Vehicle, startTime: Date, distance: Int?, endTime: Date?, cost: Int?, duration: Int?){
+    fun bindData(vehicle: Vehicle, startTime: Date, distance: Int?, endTime: Date?, cost: Double?, duration: Int?){
         try {
             val frameTV = findViewById<TextView>(R.id.trip_vehicle_frame)
             val typeTV = findViewById<TextView>(R.id.trip_vehicle_type)
