@@ -4,7 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ProfileActivity">
+    tools:context=".ProfileActivity"
+    android:id="@+id/profile_scroll_sv">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -154,7 +155,7 @@
                     android:layout_height="20dp"
                     android:background="@drawable/button_outline"
                     android:textColor="@color/blueA"
-                    android:onClick="openChangePassword"
+                    android:onClick="toggleChangePassword"
                     android:text="@string/plus"/>
             </LinearLayout>
 
@@ -226,7 +227,8 @@
             android:textColor="@color/white"
             android:layout_marginVertical="5dp"
             android:textSize="20sp"
-            android:text="@string/save" />
+            android:text="@string/save"
+            android:onClick="submit"/>
 
         <androidx.appcompat.widget.AppCompatButton
             android:layout_width="match_parent"
