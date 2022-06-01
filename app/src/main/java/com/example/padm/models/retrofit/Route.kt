@@ -32,7 +32,7 @@ data class Route(
     val duration: Int?,
 
     @SerializedName("cost")
-    val cost: Int?,
+    val cost: Double?,
 
     @SerializedName("createdAt")
     val initialDateRote: Date,

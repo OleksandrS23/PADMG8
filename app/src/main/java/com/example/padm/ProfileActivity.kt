@@ -5,17 +5,14 @@ import android.os.Bundle
 import android.util.Log
 import android.util.TypedValue
 import android.view.View
-import android.widget.EditText
-import android.widget.LinearLayout
-import android.widget.ScrollView
-import android.widget.Toast
+import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatButton
-import com.example.padm.models.retrofit.Route
 import com.example.padm.models.retrofit.User
 import com.example.padm.models.retrofit.UserResquest
 import com.example.padm.utils.ApiClient
 import com.example.padm.utils.ApiSessionManager
+import com.example.padm.utils.DatePickerFragment
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -122,5 +119,11 @@ class ProfileActivity : AppCompatActivity() {
                     }
                 }
             })
+    }
+
+    fun showTimePickerDialog(view: View) {
+        val newFragment = DatePickerFragment()
+        newFragment.result = findViewById(R.id.profile_birthday_et)
+        newFragment.show(supportFragmentManager, "datePicker")
     }
 }
