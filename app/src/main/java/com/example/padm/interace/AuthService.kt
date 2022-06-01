@@ -1,8 +1,6 @@
 package com.example.padm.interace
 
-import com.example.padm.models.retrofit.AuthRequest
-import com.example.padm.models.retrofit.AuthResponse
-import com.example.padm.models.retrofit.RegisterRequest
+import com.example.padm.models.retrofit.*
 import com.example.padm.models.retrofit.User
 import com.example.padm.utils.Constants
 import retrofit2.Call
@@ -16,5 +14,5 @@ interface AuthService {
     fun login(@Header("Authorization") token: String): Call<User>
 
     @POST(Constants.API_BASE_URL + "users")
-    fun register(@Body req: RegisterRequest): Call<User>
+    fun register(@Body req: UserResquest): Call<User>
 }
