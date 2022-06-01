@@ -27,7 +27,7 @@
     <string name="plus" translatable="false">+</string>
     <string name="trip">Trip</string>
     <string name="frame">Frame:</string>
-    <string name="capacity">Capacity</string>
+    <string name="capacity">Capacity:</string>
     <string name="price">Price:</string>
     <string name="startTime">Start Time:</string>
     <string name="distance">Distance:</string>
@@ -44,4 +44,11 @@
     <string name="passwordInvalid">The password is not safe or not match</string>
     <string name="registredSucc">Registration succeeded</string>
     <string name="sessionExpired">Session Expired</string>
+    <string name="sec">sec</string>
+    <string name="min">min</string>
+    <string name="km">km</string>
+    <string name="h">h</string>
+    <string name="currency">euro</string>
+    <string name="currencySymbol">€</string>
+    <string name="m">m</string>
 </resources>
