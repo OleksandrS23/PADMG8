@@ -1,6 +1,7 @@
 package com.example.padm.models.retrofit
 
 import com.google.gson.annotations.SerializedName
+import java.util.*
 
 data class User(
     @SerializedName("id")
@@ -14,4 +15,7 @@ data class User(
 
     @SerializedName("email")
     var email: String,
+
+    @SerializedName("date")
+    var birthday: String
 )
