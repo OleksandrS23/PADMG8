@@ -18,5 +18,12 @@ class DateFormat {
             else
                 return SimpleDateFormat("dd 'de' MMMM 'de' yyyy").format(date)
         }
+
+        fun getDateAPI(date: Date?): String{
+            if(date == null)
+                return ""
+            else
+            return  SimpleDateFormat("yyyy-mm-dd").format(date)
+        }
     }
 }

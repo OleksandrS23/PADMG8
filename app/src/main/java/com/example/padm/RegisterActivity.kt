@@ -63,7 +63,7 @@ class RegisterActivity : AppCompatActivity() {
                                             val uid = task.result.user?.uid
 
                                             db.collection("users").document(uid!!)
-                                                .set(User(registerResponse.id, registerResponse.admin, registerResponse.name, registerResponse.email))
+                                                .set(User(registerResponse.id, registerResponse.admin, registerResponse.name, registerResponse.email, registerResponse.birthday))
                                                 .addOnSuccessListener {
                                                     val returnIntent = Intent()
                                                     returnIntent.putExtra("email",email)
