@@ -2,16 +2,18 @@ package com.example.padm
 
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.location.Location
 import android.os.Bundle
+import android.os.Handler
 import android.os.SystemClock
+import android.util.Log
 import android.view.View
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
-import com.example.padm.Utils.ImageUtils.ImageUtils
 import com.example.padm.adapters.route.CustomMarkerInfo
 import com.example.padm.databinding.ActivityRouteBinding
+import com.example.padm.utils.ApiClient
+import com.example.padm.utils.ApiSessionManager
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.maps.CameraUpdateFactory
@@ -22,6 +24,13 @@ import com.google.android.gms.maps.model.*
 import com.google.zxing.integration.android.IntentIntegrator
 import com.google.zxing.integration.android.IntentResult
 import kotlin.math.roundToInt
+import android.location.Location
+import androidx.core.os.HandlerCompat.postDelayed
+import com.example.padm.models.retrofit.*
+import com.example.padm.utils.ImageUtils.ImageUtils
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 
 class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarkerClickListener  {
 
@@ -51,6 +60,20 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
     private lateinit var footer : LinearLayout
     private lateinit var timerStructure : LinearLayout
     private lateinit var dialogConfirmation : LinearLayout
+
+    //API
+    private lateinit var apiClient: ApiClient
+    private lateinit var sessionManager: ApiSessionManager
+
+    //Route value
+    private var routeId : String = ""
+    private var vehicleId : String = ""
+    private lateinit var lastLocationInvocation : Location
+    private var first_flag : Boolean = true
+
+    //Handler to save the route locations
+    private var count : Int = 0
+    private var routeLocations: ArrayList<com.example.padm.models.retrofit.Location> = ArrayList<com.example.padm.models.retrofit.Location>()
 
     companion object {
         private const val LOCATION_PERMISSION_REQUEST_CODE = 1
@@ -89,6 +112,7 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
         //If exists any value, verify if the code is valid and if it's valid then run the following logic
         if(intentResult.contents != null){
 
+            vehicleId = intentResult.contents
             //clear all markers
             mMap.clear()
 
@@ -135,11 +159,47 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
             val currentLatLng = LatLng(lastLocation.latitude, lastLocation.longitude)
             mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 18f))
 
-            //Start the timer
-            chronometer = findViewById(R.id.timerRoute)
-            textCostTrip = findViewById(R.id.costTrip)
-            startChronometer()
+            //Initiate Route
+            apiClient = ApiClient();
+            sessionManager = ApiSessionManager(baseContext)
 
+            apiClient.getApiService(baseContext).createRoute(RouteRequest(vehicleId))
+                .enqueue(object : Callback<Route> {
+                    override fun onFailure(call: Call<Route>, t: Throwable) {
+                        Log.d("Route-ERROR", call.toString() + "|||" + t.toString())
+                        Log.d("Route-ERROR", call.toString() + "|||" + t.message)
+                        Log.d("Route-ERROR", call.toString() + "|||" + t.stackTrace)
+                        Log.d("Route-ERROR", call.toString() + "|||" + t.cause)
+                    }
+
+                    override fun onResponse(call: Call<Route>, response: Response<Route>) {
+                        val responseRoute = response.body()
+                        Log.d("RESPONSE", response.code().toString() + ' ' + response.message())
+                        Log.d("RESPONSE", response.body().toString())
+                        if (responseRoute != null) {
+                            routeId = responseRoute.id
+
+                            //Set the cost trip
+                            Log.d("CREATION-OF-ROUTE", "COST " + response.body()?.cost.toString())
+                            textCostTrip = findViewById(R.id.costTrip)
+                            textCostTrip.text = response.body()?.cost.toString()
+
+                            //Start the timer
+                            chronometer = findViewById(R.id.timerRoute)
+                            textCostTrip = findViewById(R.id.costTrip)
+                            startChronometer()
+                        } else {
+                            if(response.code() === 401){
+                                Log.d("RESPONSE-ERROR", "ENTREI NO 401")
+
+                                val intent = Intent(this@RouteActivity, LoginActivity::class.java)
+                                startActivity(intent)
+                            }
+                            Log.d("RESPONSE-ERROR", response.code().toString() + ' ' + response.message())
+                            Log.d("RESPONSE-ERROR", response.body().toString())
+                        }
+                    }
+                })
         }
 
         //Set logic to the go back button
@@ -177,10 +237,26 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
 
             isOverTrip = false
             pauseChronometer()
-            costTrip = 0.0
 
-            val intent = Intent(this@RouteActivity, HistoryActivity::class.java)
-            startActivity(intent)
+            apiClient.getApiService(baseContext).closeRoute(routeId, PositionRequest(routeLocations, routeId))
+                .enqueue(object : Callback<Any> {
+                    override fun onFailure(call: Call<Any>, t: Throwable) {
+                        routeLocations = ArrayList()
+                        Log.d("Position-ERROR", call.toString() + "|||" + t.toString())
+                    }
+
+                    override fun onResponse(call: Call<Any>, response: Response<Any>) {
+                        if (response.code() != 200) {
+                            Log.d("CREATION-OF-ROUTE", "ERROR")
+                        }else{
+                            //Set the cost trip
+                            costTrip = 0.0
+
+                            val intent = Intent(this@RouteActivity, HistoryActivity::class.java)
+                            startActivity(intent)
+                        }
+                    }
+                })
         }
 
         //Set logic to the go back button
@@ -188,6 +264,7 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
         btnGoBackTrip.text = "CONTINUAR"
 
         btnGoBackTrip.setOnClickListener {
+
             startChronometer()
             dialogConfirmation.visibility = View.GONE
             //Hide the Start and Stop Button
@@ -208,11 +285,20 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
 
     //Start Chronometer
     fun startChronometer(){
+        Log.d("CRON", "Start Chronometer")
         chronometer.base = SystemClock.elapsedRealtime() - pauseOffset
         chronometer.start()
         chronometer.setOnChronometerTickListener {
-            costTrip += (0.1 * 100.0).roundToInt() / 100.0
-            textCostTrip.text =  String.format("%.2f", costTrip) + "€"
+            if(Math.floorDiv(count,10) === 1){
+                count = 0
+                saveLocationsOfTheRoute()
+            }
+            count++
+
+            val coord = arrayOf<Double>(lastLocation.longitude, lastLocation.latitude)
+            val routeLocation = com.example.padm.models.retrofit.Location("Point", coord)
+
+            routeLocations.add(routeLocation)
         }
         running = true
     }
@@ -222,8 +308,30 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
         chronometer.stop()
         running = false
         chronometer.onChronometerTickListener = null
+    }
 
+    //Call the service to save the locations of the route
+    fun saveLocationsOfTheRoute(){
+        apiClient.getApiService(baseContext).saveLocations(PositionRequest(routeLocations, routeId))
+            .enqueue(object : Callback<Route> {
+                override fun onFailure(call: Call<Route>, t: Throwable) {
+                    routeLocations = ArrayList()
+                    Log.d("Position-ERROR", call.toString() + "|||" + t.toString())
+                }
 
+                override fun onResponse(call: Call<Route>, response: Response<Route>) {
+                    if (response.code() != 201) {
+                        Log.d("CREATION-OF-ROUTE", "ERROR")
+                    }else{
+                        //Set the cost trip
+                        Log.d("CREATION-OF-ROUTE", "COST " + response.body()?.cost.toString())
+                        textCostTrip = findViewById(R.id.costTrip)
+                        textCostTrip.text = response.body()?.cost.toString()
+                        Log.d("CREATION-OF-ROUTE", response.body().toString())
+                        routeLocations = ArrayList()
+                    }
+                }
+            })
     }
 
     /**
@@ -237,7 +345,6 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
      */
     override fun onMapReady(googleMap: GoogleMap) {
         mMap = googleMap
-
         setUpMap()
     }
 
@@ -267,25 +374,62 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
         mMap.isMyLocationEnabled = true
 
         fusedLocationClient.lastLocation.addOnSuccessListener(this@RouteActivity) { location ->
-            if(location != null){
+            if(location.latitude != null && location.longitude != null){
                 lastLocation = location
                 val currentLatLng = LatLng(location.latitude, location.longitude)
 
-                //Add an marker
-                val markLatLng = LatLng(location.latitude + 0.05, location.longitude + 0.05)
-                mMap.addMarker(MarkerOptions()
-                    .position(markLatLng)
-                    .title("Marker in Sydney")
-                    .icon(ImageUtils().bitmapDescriptorFromVector(applicationContext, R.drawable.ic_bike_marker)))
-                mMap.setInfoWindowAdapter(CustomMarkerInfo(this@RouteActivity))
+                //Call the webservice when the distance is different of 1000 meters
+                if(first_flag){
+                    lastLocationInvocation = lastLocation
+                    drawVehicleMarkers(mMap, lastLocation)
+                }
 
+                if(location.distanceTo(lastLocationInvocation) >= 1000){
+                    drawVehicleMarkers(mMap, lastLocation)
+                }
 
                 mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 12f))
             }
         }
     }
 
+    //Draw the Markers
+    fun drawVehicleMarkers(mMap: GoogleMap, location: Location){
+        //Initiate Route
+        apiClient = ApiClient();
+        sessionManager = ApiSessionManager(baseContext)
 
+        apiClient.getApiService(baseContext).getVehiclesPerArea(location.latitude.toString(),
+                                                                location.longitude.toString(),
+                                                      "1000")
+            .enqueue(object : Callback<List<Vehicle>> {
+                override fun onFailure(call: Call<List<Vehicle>>, t: Throwable) {
+                    Log.d("Vehicles-ERROR", call.toString() + "|||" + t.toString())
+                }
 
+                override fun onResponse(call: Call<List<Vehicle>>, response: Response<List<Vehicle>>) {
+                    val responseVehicles = response.body()
+                    if (response.isSuccessful) {
+                        if(responseVehicles != null){
+                            responseVehicles.forEach{ h ->
+
+                                //Add an marker
+                                val markLatLng = LatLng(h.lastLocation!!.coordinates[0], h.lastLocation.coordinates[1])
+
+                                mMap.addMarker(MarkerOptions()
+                                    .position(markLatLng)
+                                    .title("Marker in Sydney")
+                                    .icon(ImageUtils().bitmapDescriptorFromVector(applicationContext, R.drawable.ic_bike_marker)))
+                                mMap.setInfoWindowAdapter(CustomMarkerInfo(this@RouteActivity, h))
+
+                            }
+                        }
+                    }else{
+                        Log.d("VEHICLE SERVICE ERROR", response.code().toString() + ' ' + response.message().toString())
+                        Log.d("VEHICLE SERVICE ERROR", response.errorBody().toString())
+                    }
+                }
+            })
+    }
 }
 
