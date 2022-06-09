@@ -256,17 +256,6 @@
                         android:textColor="@color/white"
                         android:textSize="12dp" />
 
-                    <!--
-                    <TextView
-                        android:id="@+id/timerRoute"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="00 : 00 : 00"
-                        android:textAlignment="center"
-                        android:textColor="@color/white"
-                        android:textSize="30dp"
-                        android:textStyle="bold" />
-                    -->
                     <Chronometer
                         android:id="@+id/timerRoute"
                         android:layout_width="match_parent"

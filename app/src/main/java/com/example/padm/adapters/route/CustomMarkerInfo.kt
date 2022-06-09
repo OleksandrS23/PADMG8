@@ -8,26 +8,32 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.example.padm.R
 import com.example.padm.RouteActivity
-import com.example.padm.Utils.ImageUtils.ImageUtils
+import com.example.padm.models.retrofit.Vehicle
+import com.example.padm.utils.ImageUtils.ImageUtils
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.model.Marker
 
-class CustomMarkerInfo(private val context: Context) : GoogleMap.InfoWindowAdapter  {
+class CustomMarkerInfo(private val context: Context, vehicle: Vehicle) : GoogleMap.InfoWindowAdapter  {
+
+    private val v : Vehicle = vehicle
 
     override fun getInfoContents(p0: Marker): View? {
         var viewInfo : View = LayoutInflater.from(context).inflate(R.layout.custom_gms_carton, null)
         // Bike Identifier
         var bikeIdent : TextView = viewInfo.findViewById<TextView>(R.id.bikeIdentifier)
+        bikeIdent.text = v.nQuadro
         // Bike Capacity
         var bikeCapacity : TextView = viewInfo.findViewById<TextView>(R.id.bikeCapacity)
+        bikeCapacity.text = v.type.description
         // Bike State
         var bikeState : TextView = viewInfo.findViewById<TextView>(R.id.bikeState)
+        bikeState.text = v.state
         // Bike Cost
         var bikeCost : TextView = viewInfo.findViewById<TextView>(R.id.bikeCost)
+        bikeCost.text = v.type.price.toString() + '€'
 
         //Image
-
-        var imgBike : ImageView = viewInfo.findViewById<ImageView>(R.id.bikeImg)
+        //var imgBike : ImageView = viewInfo.findViewById<ImageView>(R.id.bikeImg)
 
         return viewInfo
     }

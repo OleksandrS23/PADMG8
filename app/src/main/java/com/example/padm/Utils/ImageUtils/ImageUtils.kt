@@ -1,4 +1,4 @@
-package com.example.padm.Utils.ImageUtils
+package com.example.padm.utils.ImageUtils
 
 import android.content.Context
 import android.graphics.Bitmap
