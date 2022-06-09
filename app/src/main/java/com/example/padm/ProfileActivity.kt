@@ -12,6 +12,7 @@ import com.example.padm.models.retrofit.User
 import com.example.padm.models.retrofit.UserResquest
 import com.example.padm.utils.ApiClient
 import com.example.padm.utils.ApiSessionManager
+import com.example.padm.utils.DateFormat.Companion.getDateAPI
 import com.example.padm.utils.DatePickerFragment
 import retrofit2.Call
 import retrofit2.Callback
@@ -32,6 +33,7 @@ class ProfileActivity : AppCompatActivity() {
     fun getProfile(){
         var email = findViewById<EditText>(R.id.profile_email_et)
         var username = findViewById<EditText>(R.id.profile_username_et)
+        var birthday = findViewById<TextView>(R.id.profile_birthday_et)
 
         apiClient.getApiService(baseContext).login(token = "Bearer ${sessionManager.fetchAuthToken()}")
             .enqueue(object : Callback<User> {
@@ -44,6 +46,7 @@ class ProfileActivity : AppCompatActivity() {
                     if(responseLogin != null){
                         email.setText(responseLogin.email)
                         username.setText(responseLogin.name)
+                        birthday.setText(responseLogin.birthday.split("T")[0])
                     }
                 }
             })
@@ -90,13 +93,13 @@ class ProfileActivity : AppCompatActivity() {
     fun submit(view: View) {
         var name = findViewById<EditText>(R.id.profile_username_et)
         var email = findViewById<EditText>(R.id.profile_email_et)
-        var birthday = findViewById<EditText>(R.id.profile_birthday_et)
+        var birthday = findViewById<TextView>(R.id.profile_birthday_et)
         var password = findViewById<EditText>(R.id.profile_password_et)
         var password_rep = findViewById<EditText>(R.id.profile_passwordRep_et)
-        var userRequest = UserResquest(name.text.toString(), email.text.toString())
+        var userRequest = UserResquest(name.text.toString(), email.text.toString(), birthday.text.toString())
         if(password.text.toString() !== null){
             if(password.text.toString() === password_rep.text.toString()){
-                userRequest = UserResquest(name.text.toString(), email.text.toString(), password.text.toString())
+                userRequest = UserResquest(name.text.toString(), email.text.toString(), birthday.text.toString(), password.text.toString())
             }
         }
         apiClient.getApiService(baseContext).updateProfile(userRequest)
@@ -124,6 +127,10 @@ class ProfileActivity : AppCompatActivity() {
     fun showTimePickerDialog(view: View) {
         val newFragment = DatePickerFragment()
         newFragment.result = findViewById(R.id.profile_birthday_et)
+        val currentDate = newFragment.result.text;
+        newFragment.day = currentDate.split("-")[2].toInt()
+        newFragment.month = currentDate.split("-")[1].toInt() - 1
+        newFragment.year = currentDate.split("-")[0].toInt()
         newFragment.show(supportFragmentManager, "datePicker")
     }
 }
