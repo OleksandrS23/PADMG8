@@ -100,6 +100,24 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
             intentIntegrator.setDesiredBarcodeFormats(listOf(IntentIntegrator.QR_CODE))
             intentIntegrator.initiateScan()
         }
+
+        var btnHistoric = findViewById<ImageButton>(R.id.btnHistory);
+        btnHistoric.setOnClickListener {
+            val intent = Intent(this@RouteActivity, HistoryActivity::class.java)
+            startActivity(intent)
+        }
+
+        var btnWallet = findViewById<ImageButton>(R.id.btnWallet);
+        btnWallet.setOnClickListener {
+            val intent = Intent(this@RouteActivity, HistoryActivity::class.java)
+            startActivity(intent)
+        }
+
+        var btnUser = findViewById<ImageButton>(R.id.btnUser);
+        btnUser.setOnClickListener {
+            val intent = Intent(this@RouteActivity, UserActivity::class.java)
+            startActivity(intent)
+        }
     }
 
     //When the QR Scan return the response
@@ -387,8 +405,9 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
                 if(location.distanceTo(lastLocationInvocation) >= 1000){
                     drawVehicleMarkers(mMap, lastLocation)
                 }
-
-                mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 12f))
+                mMap.uiSettings.isScrollGesturesEnabled = true
+                mMap.isMyLocationEnabled = true
+                mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 19f))
             }
         }
     }
@@ -418,7 +437,7 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
 
                                 mMap.addMarker(MarkerOptions()
                                     .position(markLatLng)
-                                    .title("Marker in Sydney")
+                                    .title("Bike Point")
                                     .icon(ImageUtils().bitmapDescriptorFromVector(applicationContext, R.drawable.ic_bike_marker)))
                                 mMap.setInfoWindowAdapter(CustomMarkerInfo(this@RouteActivity, h))
 
