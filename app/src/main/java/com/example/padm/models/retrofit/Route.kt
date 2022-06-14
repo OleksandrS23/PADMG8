@@ -34,7 +34,7 @@ data class Route(
     @SerializedName("cost")
     val cost: Double?,
 
-    @SerializedName("createdAt")
+    @SerializedName("initialDateRote")
     val initialDateRote: Date,
 
     @SerializedName("finalDateRote")
