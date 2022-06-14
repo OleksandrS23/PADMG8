@@ -48,7 +48,7 @@
             android:text="@string/userDots"
             android:textSize="20dp"
             app:layout_constraintLeft_toRightOf="parent"
-            app:layout_constraintStart_toStartOf="parent"/>
+            app:layout_constraintStart_toStartOf="parent" />
 
         <EditText
             android:id="@+id/register_user_et"
@@ -86,6 +86,7 @@
             app:layout_constraintLeft_toRightOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/register_email_tv" />
+
         <TextView
             android:id="@+id/register_date_tv"
             android:layout_width="wrap_content"

@@ -14,7 +14,7 @@
         android:textSize="20dp"
         android:textStyle="bold"
         android:textColor="@color/gray"
-        android:text="tttttttttttttttttttt"/>
+        android:text="tttttttttttttttttttt" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/list_multilevel_items_rv"
