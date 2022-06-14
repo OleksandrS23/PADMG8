@@ -53,4 +53,7 @@
     <string name="currency">euro</string>
     <string name="editProfileSuccess">Perfil editado como sucesso</string>
     <string name="editProfileError">Erro na edição do perfil!</string>
+    <string name="title_activity_rote">Atividade de Rota</string>
+    <string name="hello_blank_fragment">Fragment Olá Branco</string>
+    <string name="title_activity_maps">Atividade de Mapa</string>
 </resources>

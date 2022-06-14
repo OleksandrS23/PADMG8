@@ -16,5 +16,8 @@ data class Vehicle(
     val state: String,
 
     @SerializedName("utilizadorReserva")
-    val user: User?
+    val user: User?,
+
+    @SerializedName("lastPosition")
+    val lastLocation: Location?
 )
