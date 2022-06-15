@@ -34,22 +34,8 @@ class LoginActivity : AppCompatActivity() {
         auth = Firebase.auth
         setContentView(R.layout.activity_login)
 
-        val sharedPref = DataUtils.getSharedPreferences(this)
-
         apiClient = ApiClient()
         sessionManager = ApiSessionManager(baseContext)
-
-        if(sessionManager.fetchAuthToken() !== null){
-            val intent = Intent(this@LoginActivity, UserActivity::class.java)
-            startActivity(intent)
-            finish()
-        }
-
-        /*val login = sharedPref.getBoolean("auth",false);
-        if(login){
-            val intent = Intent(this@LoginActivity, MainActivity::class.java)
-            startActivityForResult(intent,2)
-        }*/
     }
 
     fun doLogin(view: View) {
@@ -64,7 +50,7 @@ class LoginActivity : AppCompatActivity() {
                 apiClient.getApiService(baseContext).login(AuthRequest(email, password))
                     .enqueue(object : Callback<AuthResponse> {
                         override fun onFailure(call: Call<AuthResponse>, t: Throwable) {
-                            findViewById<TextView>(R.id.login_wrongPw_tv).visibility = View.VISIBLE
+                            findViewById<TextView>(R.id.login_wrongPw_tv).height = resources.getDimensionPixelOffset(R.dimen.error_text_height)
                             Toast.makeText(this@LoginActivity,getString(R.string.WrongPassword), Toast.LENGTH_SHORT).show()
                         }
 
@@ -79,7 +65,7 @@ class LoginActivity : AppCompatActivity() {
                                         if (task.isSuccessful) {
                                             sharedPref.edit().putBoolean("auth",true).commit()
                                             Toast.makeText(this@LoginActivity,getString(R.string.authSuccess), Toast.LENGTH_SHORT).show()
-                                            val intent = Intent(this@LoginActivity, UserActivity::class.java)
+                                            val intent = Intent(this@LoginActivity, RouteActivity::class.java)
                                             //intent.putExtra("name",this.name)
                                             startActivityForResult(intent,2)
                                             finish()

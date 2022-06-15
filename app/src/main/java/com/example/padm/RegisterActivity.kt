@@ -103,4 +103,8 @@ class RegisterActivity : AppCompatActivity() {
         newFragment.result = findViewById(R.id.register_date_et)
         newFragment.show(supportFragmentManager, "datePicker")
     }
+
+    fun doBack(view: View) {
+        finish()
+    }
 }
