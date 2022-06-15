@@ -75,4 +75,8 @@ class UserActivity : AppCompatActivity() {
         startActivity(intent)*/
     }
 
+    fun doBack(view: View) {
+        finish()
+    }
+
 }
