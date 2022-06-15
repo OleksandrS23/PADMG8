@@ -1,30 +1,40 @@
 package com.example.padm
 
-import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
 import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.TextView
-import androidx.recyclerview.widget.RecyclerView
-import com.example.padm.adapters.history.LevelOneAdapter
-import com.example.padm.adapters.history.LevelOneRV
-import com.example.padm.adapters.history.LevelTwoRV
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import com.example.padm.models.retrofit.Locations
 import com.example.padm.models.retrofit.Route
 import com.example.padm.models.retrofit.Vehicle
 import com.example.padm.utils.ApiClient
-import com.example.padm.utils.ApiSessionManager
 import com.example.padm.utils.DateFormat.Companion.getComplete
 import com.example.padm.utils.TripDataFormat.Companion.getCost
 import com.example.padm.utils.TripDataFormat.Companion.getDistance
 import com.example.padm.utils.TripDataFormat.Companion.getDuration
+import com.google.android.gms.maps.CameraUpdateFactory
+import com.google.android.gms.maps.GoogleMap
+import com.google.android.gms.maps.OnMapReadyCallback
+import com.google.android.gms.maps.SupportMapFragment
+import com.google.android.gms.maps.model.*
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 import java.util.*
 
-class TripActivity : AppCompatActivity() {
+
+class TripActivity : AppCompatActivity(), OnMapReadyCallback {
     private lateinit var apiClient: ApiClient
+
+    private lateinit var mMap: GoogleMap
+
+    private var idRoute: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,14 +42,97 @@ class TripActivity : AppCompatActivity() {
 
         apiClient = ApiClient()
 
-        val idRoute: String? = intent.getStringExtra("id")
-        if(idRoute != null)
-            getTrip(idRoute)
-        else
+        idRoute = intent.getStringExtra("id")
+        if (idRoute != null) {
+            getTrip(idRoute!!)
+        } else {
             finish()
+        }
+
+        // Obtain the SupportMapFragment and get notified when the map is ready to be used.
+        val mapFragment = supportFragmentManager
+            .findFragmentById(R.id.map) as SupportMapFragment
+        mapFragment.getMapAsync(this)
     }
 
-    fun getTrip(id: String){
+    override fun onMapReady(googleMap: GoogleMap) {
+        mMap = googleMap
+        var fragment = findViewById<View>(R.id.map)
+
+        apiClient.getApiService(baseContext).getRoutePositions(idRoute!!)
+            .enqueue(object : Callback<Locations> {
+                override fun onFailure(call: Call<Locations>, t: Throwable) {
+                    Log.d("TRIP", call.toString() + "||" + t.toString())
+                    //finish()
+                }
+
+                override fun onResponse(call: Call<Locations>, response: Response<Locations>) {
+                    val responseTripPositions = response.body()
+                    if (responseTripPositions != null) {
+                        var points: ArrayList<LatLng> = ArrayList()
+                        val b = LatLngBounds.Builder()
+                        var point: LatLng = LatLng(0.0, 0.0)
+                        responseTripPositions.points.forEach {
+                            point = LatLng(it.point[1], it.point[0])
+                            points.add(point)
+                            b.include(point)
+                        }
+                        //CREATE POLYLINE
+                        val polylineOptions = PolylineOptions();
+                        polylineOptions.addAll(points)
+                        polylineOptions
+                            .width(5.0F)
+                            .color(Color.RED)
+                            .clickable(false)
+                        //ADD POLYLINE
+                        mMap.addPolyline(polylineOptions)
+
+                        //FIRST POINT
+                        mMap.addMarker(
+                            MarkerOptions()
+                                .position(
+                                    LatLng(
+                                        responseTripPositions.points[0].point[1],
+                                        responseTripPositions.points[0].point[0]
+                                    )
+                                )
+                                .icon(bitmapDescriptorFromVector(this@TripActivity, R.drawable.ic_baseline_adjust_24))
+                                .title("Start")
+                        )
+                        //LAST POINT
+                        mMap.addMarker(
+                            MarkerOptions()
+                                .position(point)
+                                .icon(bitmapDescriptorFromVector(this@TripActivity, R.drawable.ic_baseline_emoji_flags_24))
+                                .title("End")
+                        )
+
+                        val bounds = b.build()
+                        mMap.animateCamera(
+                            CameraUpdateFactory.newLatLngBounds(
+                                bounds,
+                                fragment.measuredWidth,
+                                fragment.measuredHeight,
+                                50
+                            )
+                        )
+                    } else {
+                        Log.d("TRIP", call.toString() + "||" + response.toString())
+                        //finish()
+                    }
+                }
+            })
+    }
+
+    private fun bitmapDescriptorFromVector(context: Context, vectorResId: Int): BitmapDescriptor? {
+        return ContextCompat.getDrawable(context, vectorResId)?.run {
+            setBounds(0, 0, intrinsicWidth, intrinsicHeight)
+            val bitmap = Bitmap.createBitmap(intrinsicWidth, intrinsicHeight, Bitmap.Config.ARGB_8888)
+            draw(Canvas(bitmap))
+            BitmapDescriptorFactory.fromBitmap(bitmap)
+        }
+    }
+    fun getTrip(id: String) {
         apiClient.getApiService(baseContext).getRoute(id)
             .enqueue(object : Callback<Route> {
                 override fun onFailure(call: Call<Route>, t: Throwable) {
@@ -49,9 +142,16 @@ class TripActivity : AppCompatActivity() {
 
                 override fun onResponse(call: Call<Route>, response: Response<Route>) {
                     val responseTrip = response.body()
-                    if(responseTrip != null){
-                        bindData(responseTrip.vehicle, responseTrip.initialDateRote, responseTrip.distance, responseTrip.finalDateRote, responseTrip.cost, responseTrip.duration)
-                    }else{
+                    if (responseTrip != null) {
+                        bindData(
+                            responseTrip.vehicle,
+                            responseTrip.initialDateRote,
+                            responseTrip.distance,
+                            responseTrip.finalDateRote,
+                            responseTrip.cost,
+                            responseTrip.duration
+                        )
+                    } else {
                         Log.d("TRIP", call.toString() + "||" + response.toString())
                         //finish()
                     }
@@ -59,7 +159,14 @@ class TripActivity : AppCompatActivity() {
             })
     }
 
-    fun bindData(vehicle: Vehicle, startTime: Date, distance: Int?, endTime: Date?, cost: Double?, duration: Int?){
+    fun bindData(
+        vehicle: Vehicle,
+        startTime: Date,
+        distance: Int?,
+        endTime: Date?,
+        cost: Double?,
+        duration: Int?
+    ) {
         try {
             val frameTV = findViewById<TextView>(R.id.trip_vehicle_frame)
             val typeTV = findViewById<TextView>(R.id.trip_vehicle_type)
@@ -80,7 +187,7 @@ class TripActivity : AppCompatActivity() {
             endTimeTV.text = getComplete(endTime)
             costTV.text = getCost(cost, this@TripActivity)
             durationTV.text = getDuration(duration, this@TripActivity)
-        }catch (e: Exception) {
+        } catch (e: Exception) {
             Log.d("TRIP", e.toString())
         }
     }

@@ -47,7 +47,8 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="INICIO"
+                    android:text="@string/home"
+                    android:textAllCaps="true"
                     android:textColor="@color/white"
                     android:textSize="10dp"
                     android:textStyle="bold" />
@@ -73,7 +74,8 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="HISTÓRICO"
+                    android:text="@string/history"
+                    android:textAllCaps="true"
                     android:textColor="@color/white"
                     android:textSize="10dp"
                     android:textStyle="bold" />
@@ -100,7 +102,8 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="DIGITALIZAR"
+                    android:text="@string/scan"
+                    android:textAllCaps="true"
                     android:textColor="@color/white"
                     android:textSize="10dp"
                     android:textStyle="bold" />
@@ -126,7 +129,8 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="CARTEIRA"
+                    android:text="@string/wallet"
+                    android:textAllCaps="true"
                     android:textColor="@color/white"
                     android:textSize="10dp"
                     android:textStyle="bold" />
@@ -153,7 +157,8 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="PERFIL"
+                    android:text="@string/profile"
+                    android:textAllCaps="true"
                     android:textColor="@color/white"
                     android:textSize="10dp"
                     android:textStyle="bold" />
