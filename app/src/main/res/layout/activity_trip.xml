@@ -88,7 +88,7 @@
                         android:textColor="@color/black"
                         android:textStyle="bold"
                         android:layout_margin="3dp"
-                        android:text="XXXXXX" />
+                        android:text="-" />
                     <TextView
                         android:id="@+id/trip_vehicle_type"
                         android:layout_width="wrap_content"
@@ -96,7 +96,7 @@
                         android:textColor="@color/black"
                         android:textStyle="bold"
                         android:layout_margin="3dp"
-                        android:text="YYYYYYY" />
+                        android:text="-" />
                     <TextView
                         android:id="@+id/trip_vehicle_price"
                         android:layout_width="wrap_content"
@@ -104,17 +104,22 @@
                         android:textColor="@color/black"
                         android:textStyle="bold"
                         android:layout_margin="3dp"
-                        android:text="ZZZZZZ" />
+                        android:text="-" />
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>
 
-        <ImageView
-            android:id="@+id/trip_route_iv"
+        <fragment xmlns:android="http://schemas.android.com/apk/res/android"
+            xmlns:map="http://schemas.android.com/apk/res-auto"
+            xmlns:tools="http://schemas.android.com/tools"
+            android:id="@+id/map"
+            android:padding="0dp"
+            android:name="com.google.android.gms.maps.SupportMapFragment"
             android:layout_width="match_parent"
             android:layout_height="200dp"
             android:layout_margin="20dp"
-            android:src="@drawable/ic_panorama_solid"
+            map:mapType="normal"
+            tools:context=".TripActivity"
             app:layout_constraintTop_toBottomOf="@+id/trip_cycle_info_ll" />
 
         <LinearLayout
@@ -122,7 +127,7 @@
             android:layout_height="wrap_content"
             android:layout_margin="10dp"
             android:orientation="vertical"
-            app:layout_constraintTop_toBottomOf="@+id/trip_route_iv">
+            app:layout_constraintTop_toBottomOf="@+id/map">
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -144,7 +149,7 @@
                         android:textColor="@color/black"
                         android:textStyle="bold"
                         android:layout_margin="3dp"
-                        android:text="AAAAAAAAAA"/>
+                        android:text="-"/>
                 </LinearLayout>
                 <LinearLayout
                     android:layout_width="150dp"
@@ -163,7 +168,7 @@
                         android:textColor="@color/black"
                         android:textStyle="bold"
                         android:layout_margin="3dp"
-                        android:text="AAAAAAAAAA"/>
+                        android:text="-"/>
                 </LinearLayout>
             </LinearLayout>
         <LinearLayout
@@ -187,7 +192,7 @@
                     android:textColor="@color/black"
                     android:textStyle="bold"
                     android:layout_margin="3dp"
-                    android:text="AAAAAAAAAA"/>
+                    android:text="-"/>
             </LinearLayout>
             <LinearLayout
                 android:layout_width="150dp"
@@ -206,7 +211,7 @@
                     android:textColor="@color/black"
                     android:textStyle="bold"
                     android:layout_margin="3dp"
-                    android:text="AAAAAAAAAA"/>
+                    android:text="."/>
             </LinearLayout>
         </LinearLayout>
             <LinearLayout
@@ -225,7 +230,7 @@
                     android:textColor="@color/black"
                     android:textStyle="bold"
                     android:layout_margin="3dp"
-                    android:text="AAAAAAAAAA"/>
+                    android:text="."/>
             </LinearLayout>
         </LinearLayout>
 

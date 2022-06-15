@@ -1,5 +1,6 @@
 package com.example.padm
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
@@ -150,7 +151,7 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
 
 
         }else{
-            Toast.makeText(applicationContext, "You dont scan anything", Toast.LENGTH_LONG).show()
+            Toast.makeText(applicationContext, R.string.dont_scan, Toast.LENGTH_LONG).show()
         }
     }
 
@@ -159,11 +160,11 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
 
         //Set dialog title
         val titleDialogTitle : TextView = findViewById(R.id.dialogTitleConfirm)
-        titleDialogTitle.text = "DESEJA INICIAR A VIAGEM?"
+        titleDialogTitle.text = getString(R.string.start_trip_question)
 
         //Set logic to the confirm button
         val btnConfirmButton : Button = findViewById(R.id.dialogBtnConfirm)
-        btnConfirmButton.text = "INICIAR"
+        btnConfirmButton.text = getString(R.string.start)
 
         btnConfirmButton.setOnClickListener {
 
@@ -242,11 +243,11 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
 
         //Set dialog title
         val titleDialogTitle : TextView = findViewById(R.id.dialogTitleConfirm)
-        titleDialogTitle.text = "DESEJA TERMINAR A VIAGEM?"
+        titleDialogTitle.text = getString(R.string.end_trip_ask)
 
         //Set logic to the confirm button
         val btnConfirmButton : Button = findViewById(R.id.dialogBtnConfirm)
-        btnConfirmButton.text = "FINALIZAR"
+        btnConfirmButton.text = getString(R.string.end)
 
         btnConfirmButton.setOnClickListener {
 
@@ -276,7 +277,7 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
 
         //Set logic to the go back button
         val btnGoBackTrip : Button = findViewById(R.id.dialogBtnBack)
-        btnGoBackTrip.text = "CONTINUAR"
+        btnGoBackTrip.text = getString(R.string.resume)
 
         btnGoBackTrip.setOnClickListener {
 
@@ -376,6 +377,7 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
         setUpMap()
     }
 
+    @SuppressLint("MissingPermission")
     private fun setUpMap(){
         //Ask for the permissions
 
