@@ -3,7 +3,6 @@ package com.example.padm
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
-import android.os.Handler
 import android.os.SystemClock
 import android.util.Log
 import android.view.View
@@ -23,9 +22,7 @@ import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.*
 import com.google.zxing.integration.android.IntentIntegrator
 import com.google.zxing.integration.android.IntentResult
-import kotlin.math.roundToInt
 import android.location.Location
-import androidx.core.os.HandlerCompat.postDelayed
 import com.example.padm.models.retrofit.*
 import com.example.padm.utils.ImageUtils.ImageUtils
 import retrofit2.Call
