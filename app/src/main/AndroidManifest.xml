@@ -18,6 +18,11 @@
         android:roundIcon="@drawable/ic_logo_done"
         android:supportsRtl="true"
         android:theme="@style/Theme.PADM">
+
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${MAPS_API_KEY}" />
+
         <activity
             android:name=".HistoryActivity"
             android:exported="false" />

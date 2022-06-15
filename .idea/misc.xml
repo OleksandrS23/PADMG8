@@ -7,9 +7,13 @@
         <entry key="..\:/Users/pedro/AndroidStudioProjects/PADMG8/app/src/main/res/drawable/list_item.xml" value="0.193" />
         <entry key="..\:/Users/pedro/AndroidStudioProjects/PADMG8/app/src/main/res/font/lato.xml" value="0.1764957264957265" />
         <entry key="..\:/Users/pedro/AndroidStudioProjects/PADMG8/app/src/main/res/layout/activity_history.xml" value="0.1517094017094017" />
-        <entry key="..\:/Users/pedro/AndroidStudioProjects/PADMG8/app/src/main/res/layout/activity_profile.xml" value="0.1" />
+        <entry key="..\:/Users/pedro/AndroidStudioProjects/PADMG8/app/src/main/res/layout/activity_login.xml" value="0.4" />
+        <entry key="..\:/Users/pedro/AndroidStudioProjects/PADMG8/app/src/main/res/layout/activity_main.xml" value="0.16709401709401708" />
+        <entry key="..\:/Users/pedro/AndroidStudioProjects/PADMG8/app/src/main/res/layout/activity_profile.xml" value="0.3405923344947735" />
+        <entry key="..\:/Users/pedro/AndroidStudioProjects/PADMG8/app/src/main/res/layout/activity_register.xml" value="0.2028985507246377" />
         <entry key="..\:/Users/pedro/AndroidStudioProjects/PADMG8/app/src/main/res/layout/activity_route.xml" value="0.16709401709401708" />
         <entry key="..\:/Users/pedro/AndroidStudioProjects/PADMG8/app/src/main/res/layout/activity_trip.xml" value="0.3671147880041365" />
+        <entry key="..\:/Users/pedro/AndroidStudioProjects/PADMG8/app/src/main/res/layout/activity_user.xml" value="0.16709401709401708" />
         <entry key="..\:/Users/pedro/AndroidStudioProjects/PADMG8/app/src/main/res/layout/history_list_item.xml" value="0.4" />
         <entry key="..\:/Users/pedro/AndroidStudioProjects/PADMG8/app/src/main/res/layout/list_multilevel.xml" value="0.1517094017094017" />
         <entry key="app/src/main/res/drawable-v24/ic_launcher_foreground.xml" value="0.206" />
