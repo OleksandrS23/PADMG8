@@ -14,7 +14,7 @@
     <string name="account">Account</string>
     <string name="profile">Profile</string>
     <string name="history">History</string>
-    <string name="wallet">Walltet</string>
+    <string name="wallet">Wallet</string>
     <string name="logout">Logout</string>
     <string name="username">Username</string>
     <string name="birthday">Birthday:</string>
@@ -64,4 +64,7 @@
     <string name="scan">Scan</string>
     <string name="end">FINISH</string>
     <string name="resume">RESUME</string>
+    <string name="balance">Balance:</string>
+    <string name="credit_cards">Credit Cards:</string>
+    <string name="addCard">Add Card</string>
 </resources>

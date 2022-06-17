@@ -64,4 +64,7 @@
     <string name="resume">CONTINUAR</string>
     <string name="home">Início</string>
     <string name="scan">Digitalizar</string>
+    <string name="balance">Saldo:</string>
+    <string name="credit_cards">Cartões de Crédito:</string>
+    <string name="addCard">Adicionar Cartão</string>
 </resources>
