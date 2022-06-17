@@ -1,5 +1,6 @@
 package com.example.padm.utils
 
+import androidx.room.TypeConverter
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -24,6 +25,14 @@ class DateFormat {
                 return ""
             else
             return  SimpleDateFormat("yyyy-mm-dd").format(date)
+        }
+
+        fun toDate(dateLong: Long?): Date? {
+            return dateLong?.let { Date(it) }
+        }
+
+        fun fromDate(date: Date?): Long? {
+            return date?.time
         }
     }
 }
