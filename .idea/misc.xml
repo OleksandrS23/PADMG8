@@ -16,6 +16,7 @@
         <entry key="..\:/Users/oleks/StudioProjects/PADMG8/app/src/main/res/drawable/ic_baseline_add_24.xml" value="0.2375" />
         <entry key="..\:/Users/oleks/StudioProjects/PADMG8/app/src/main/res/drawable/ic_baseline_adjust_24.xml" value="0.2375" />
         <entry key="..\:/Users/oleks/StudioProjects/PADMG8/app/src/main/res/drawable/ic_baseline_arrow_forward_ios_24.xml" value="0.2375" />
+        <entry key="..\:/Users/oleks/StudioProjects/PADMG8/app/src/main/res/drawable/ic_baseline_delete_forever_24.xml" value="0.211" />
         <entry key="..\:/Users/oleks/StudioProjects/PADMG8/app/src/main/res/drawable/ic_baseline_emoji_flags_24.xml" value="0.2375" />
         <entry key="..\:/Users/oleks/StudioProjects/PADMG8/app/src/main/res/drawable/ic_bike_marker.xml" value="0.2375" />
         <entry key="..\:/Users/oleks/StudioProjects/PADMG8/app/src/main/res/drawable/ic_clock_rotate_left_solid.xml" value="0.2375" />
@@ -30,6 +31,9 @@
         <entry key="..\:/Users/oleks/StudioProjects/PADMG8/app/src/main/res/drawable/ic_wallet_solid.xml" value="0.2375" />
         <entry key="..\:/Users/oleks/StudioProjects/PADMG8/app/src/main/res/drawable/list_item.xml" value="0.2375" />
         <entry key="..\:/Users/oleks/StudioProjects/PADMG8/app/src/main/res/drawable/oval_rectangle.xml" value="0.2375" />
+        <entry key="..\:/Users/oleks/StudioProjects/PADMG8/app/src/main/res/layout/activity_card.xml" value="0.20364583333333333" />
+        <entry key="..\:/Users/oleks/StudioProjects/PADMG8/app/src/main/res/layout/activity_card_balance.xml" value="0.20364583333333333" />
+        <entry key="..\:/Users/oleks/StudioProjects/PADMG8/app/src/main/res/layout/activity_card_info.xml" value="0.20364583333333333" />
         <entry key="..\:/Users/oleks/StudioProjects/PADMG8/app/src/main/res/layout/activity_history.xml" value="0.28442028985507245" />
         <entry key="..\:/Users/oleks/StudioProjects/PADMG8/app/src/main/res/layout/activity_login.xml" value="0.28442028985507245" />
         <entry key="..\:/Users/oleks/StudioProjects/PADMG8/app/src/main/res/layout/activity_main.xml" value="0.28442028985507245" />
@@ -38,7 +42,7 @@
         <entry key="..\:/Users/oleks/StudioProjects/PADMG8/app/src/main/res/layout/activity_route.xml" value="0.28442028985507245" />
         <entry key="..\:/Users/oleks/StudioProjects/PADMG8/app/src/main/res/layout/activity_trip.xml" value="0.28442028985507245" />
         <entry key="..\:/Users/oleks/StudioProjects/PADMG8/app/src/main/res/layout/activity_user.xml" value="0.28442028985507245" />
-        <entry key="..\:/Users/oleks/StudioProjects/PADMG8/app/src/main/res/layout/activity_wallet.xml" value="0.23125" />
+        <entry key="..\:/Users/oleks/StudioProjects/PADMG8/app/src/main/res/layout/activity_wallet.xml" value="0.25" />
         <entry key="..\:/Users/oleks/StudioProjects/PADMG8/app/src/main/res/layout/card_list_item.xml" value="0.25" />
         <entry key="..\:/Users/oleks/StudioProjects/PADMG8/app/src/main/res/layout/custom_gms_carton.xml" value="0.28442028985507245" />
         <entry key="..\:/Users/oleks/StudioProjects/PADMG8/app/src/main/res/layout/history_list_item.xml" value="0.28442028985507245" />

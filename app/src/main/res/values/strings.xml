@@ -67,4 +67,10 @@
     <string name="balance">Balance:</string>
     <string name="credit_cards">Credit Cards:</string>
     <string name="addCard">Add Card</string>
+    <string name="cardName">Card Name:</string>
+    <string name="cardNumber">Card Number:</string>
+    <string name="validDate">Expiration Date:</string>
+    <string name="cvc">CVC</string>
+    <string name="addBalance">Add Balance</string>
+    <string name="value">Value</string>
 </resources>
