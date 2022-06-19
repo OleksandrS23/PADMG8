@@ -67,4 +67,10 @@
     <string name="balance">Saldo:</string>
     <string name="credit_cards">Cartões de Crédito:</string>
     <string name="addCard">Adicionar Cartão</string>
+    <string name="cardName">Nome do Cartão</string>
+    <string name="cvc">CVC</string>
+    <string name="validDate">Válido até:</string>
+    <string name="cardNumber">Numero do Cartão:</string>
+    <string name="addBalance">Adicionar créditos</string>
+    <string name="value">Valor</string>
 </resources>
