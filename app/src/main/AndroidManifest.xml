@@ -40,6 +40,15 @@
             android:name=".RegisterActivity"
             android:exported="false" />
         <activity
+            android:name=".WalletActivity"
+            android:exported="false" />
+        <activity
+            android:name=".CardActivity"
+            android:exported="false" />
+        <activity
+            android:name=".CardInfoActivity"
+            android:exported="false" />
+        <activity
             android:name=".adapters.route.Capture"
             android:screenOrientation="portrait"
             android:stateNotNeeded="true"
