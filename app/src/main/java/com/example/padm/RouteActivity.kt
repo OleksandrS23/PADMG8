@@ -107,7 +107,7 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
 
         var btnWallet = findViewById<ImageButton>(R.id.btnWallet);
         btnWallet.setOnClickListener {
-            val intent = Intent(this@RouteActivity, HistoryActivity::class.java)
+            val intent = Intent(this@RouteActivity, WalletActivity::class.java)
             startActivity(intent)
         }
 
@@ -391,7 +391,7 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
         mMap.isMyLocationEnabled = true
 
         fusedLocationClient.lastLocation.addOnSuccessListener(this@RouteActivity) { location ->
-            if(location.latitude != null && location.longitude != null){
+            if(location?.latitude != null && location?.longitude != null){
                 lastLocation = location
                 val currentLatLng = LatLng(location.latitude, location.longitude)
 

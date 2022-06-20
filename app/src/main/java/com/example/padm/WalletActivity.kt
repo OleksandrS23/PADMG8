@@ -31,10 +31,13 @@ class WalletActivity: AppCompatActivity() {
 
         apiClient = ApiClient()
         sessionManager = ApiSessionManager(baseContext)
-
-        getUserId()
-
     }
+
+    override fun onStart() {
+        super.onStart()
+        getUserId()
+    }
+
     fun getUserId(){
         apiClient.getApiService(baseContext).login(token = "Bearer ${sessionManager.fetchAuthToken()}")
             .enqueue(object : Callback<User> {

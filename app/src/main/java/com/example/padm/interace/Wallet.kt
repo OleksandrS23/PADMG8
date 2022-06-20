@@ -1,5 +1,6 @@
 package com.example.padm.interace
 
+import android.text.BoringLayout
 import com.example.padm.models.retrofit.CardRequest
 import com.example.padm.models.retrofit.User
 import com.example.padm.models.retrofit.UserResquest
@@ -16,7 +17,7 @@ interface Wallet {
     fun registerCard(@Body req: CardRequest): Call<Wallet>
 
     @PATCH( "/wallets/{id}")
-    fun updateCard(@Path("id")id: String,@Body req: Wallet): Call<Wallet>
+    fun updateCard(@Path("id")id: String,@Body req: Wallet,@Query("balance")balance: Boolean): Call<Wallet>
 
     @DELETE( "/wallets/{id}")
     fun deleteCard(@Path("id")id: String): Call<Wallet>

@@ -52,7 +52,7 @@ class CardInfoActivity : AppCompatActivity() {
 
         if(value.toDouble() > 0) {
             apiClient.getApiService(baseContext)
-                .updateCard(idCard!!,Wallet(null, null, null, null, null, value, null))
+                .updateCard(idCard!!,Wallet(null, null, null, null, null, value, null),true)
                 .enqueue(object : Callback<Wallet> {
                     override fun onFailure(call: Call<Wallet>, t: Throwable) {
                         Log.d("MEI", "${t.message}")
