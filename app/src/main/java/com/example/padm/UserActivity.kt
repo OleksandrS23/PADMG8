@@ -71,8 +71,8 @@ class UserActivity : AppCompatActivity() {
         startActivity(intent)
     }
     fun goToWallet(view: View) {
-        /*val intent = Intent(this@UserActivity, WalletActivity::class.java)
-        startActivity(intent)*/
+        val intent = Intent(this@UserActivity, WalletActivity::class.java)
+        startActivity(intent)
     }
 
     fun doBack(view: View) {
