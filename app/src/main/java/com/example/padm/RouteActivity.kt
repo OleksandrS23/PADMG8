@@ -220,7 +220,7 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
 
         //Set logic to the go back button
         val btnGoBackTrip : Button = findViewById(R.id.dialogBtnBack)
-        btnGoBackTrip.text = "Voltar"
+        btnGoBackTrip.text = getString(R.string.goback)
 
         btnGoBackTrip.setOnClickListener {
             footer.visibility = View.VISIBLE
@@ -277,7 +277,7 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
 
         //Set logic to the go back button
         val btnGoBackTrip : Button = findViewById(R.id.dialogBtnBack)
-        btnGoBackTrip.text = getString(R.string.resume)
+        btnGoBackTrip.text = getString(R.string.goback)
 
         btnGoBackTrip.setOnClickListener {
 

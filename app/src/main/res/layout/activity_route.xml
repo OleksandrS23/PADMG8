@@ -260,7 +260,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:paddingTop="5dp"
-                        android:text="TEMPO DECORRIDO"
+                        android:text="@string/timeRunned"
                         android:textAlignment="center"
                         android:textColor="@color/white"
                         android:textSize="14dp" />
@@ -285,7 +285,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:paddingRight="10dp"
-                            android:text="VALOR ESTIMADO: "
+                            android:text="@string/estimatedValue"
                             android:textAlignment="center"
                             android:textColor="@color/white"
                             android:textSize="14dp" />
