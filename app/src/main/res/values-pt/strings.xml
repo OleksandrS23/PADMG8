@@ -57,7 +57,7 @@
     <string name="hello_blank_fragment">Fragment Olá Branco</string>
     <string name="title_activity_maps">Atividade de Mapa</string>
     <string name="dont_scan">Não digitalizaste nada</string>
-    <string name="start_trip_question">DESEJA INICIAR A VIAGEM?</string>
+    <string name="start_trip_question">Deseja iniciar a viagem?</string>
     <string name="start">INICIAR</string>
     <string name="end_trip_ask">DESEJA TERMINAR A VIAGEM?</string>
     <string name="end">FINALIZAR</string>
@@ -73,4 +73,7 @@
     <string name="cardNumber">Numero do Cartão:</string>
     <string name="addBalance">Adicionar créditos</string>
     <string name="value">Valor</string>
+    <string name="timeRunned">Tempo Decorrido</string>
+    <string name="estimatedValue">Valor Estimado:</string>
+    <string name="goback">Voltar</string>
 </resources>
