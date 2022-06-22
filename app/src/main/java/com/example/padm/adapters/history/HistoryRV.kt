@@ -1,6 +1,7 @@
 package com.example.padm.adapters.history
 
-data class LevelTwoRV(
+data class HistoryRV(
+    val date: String?,
     val id: String,
     val imageUrl: String,
     val distance: String,

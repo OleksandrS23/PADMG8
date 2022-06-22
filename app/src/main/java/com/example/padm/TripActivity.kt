@@ -13,17 +13,12 @@ import android.view.View
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import androidx.recyclerview.widget.RecyclerView
 import androidx.room.Room
-import com.example.padm.adapters.history.LevelOneAdapter
-import com.example.padm.adapters.history.LevelOneRV
-import com.example.padm.adapters.history.LevelTwoRV
 import com.example.padm.models.retrofit.Locations
 import com.example.padm.models.retrofit.Route
 import com.example.padm.models.retrofit.Vehicle
 import com.example.padm.room.database.RouteDatabase
 import com.example.padm.utils.ApiClient
-import com.example.padm.utils.DateFormat
 import com.example.padm.utils.DateFormat.Companion.getComplete
 import com.example.padm.utils.DateFormat.Companion.toDate
 import com.example.padm.utils.TripDataFormat.Companion.getCost
@@ -36,7 +31,6 @@ import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import retrofit2.Call
 import retrofit2.Callback
