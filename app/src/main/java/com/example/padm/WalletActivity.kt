@@ -8,15 +8,12 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.RecyclerView
-import com.example.padm.adapters.history.LevelOneRV
 import com.example.padm.adapters.wallet.WalletAdapter
 import com.example.padm.adapters.wallet.WalletRV
-import com.example.padm.models.retrofit.Route
 import com.example.padm.models.retrofit.User
 import com.example.padm.models.retrofit.Wallet
 import com.example.padm.utils.ApiClient
 import com.example.padm.utils.ApiSessionManager
-import com.google.android.gms.tasks.OnFailureListener
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
