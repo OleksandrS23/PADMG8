@@ -7,6 +7,7 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.example.padm.interace.WalletUpdateDefault
 import com.example.padm.models.retrofit.CardRequest
 import com.example.padm.models.retrofit.Wallet
 import com.example.padm.utils.ApiClient
@@ -23,7 +24,7 @@ class CardInfoActivity : AppCompatActivity() {
     private var idCard: String? = null
     private var numberCard: String? = null
     private var nameCard: String? = null
-
+    private var isDefault: Boolean? = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,29 +36,38 @@ class CardInfoActivity : AppCompatActivity() {
         idCard = intent.getStringExtra("id")
         numberCard = intent.getStringExtra("cardNumber")
         nameCard = intent.getStringExtra("cardName")
+        isDefault = intent.getBooleanExtra("cardDefault", false)
 
-        val cardNumber = findViewById<TextView>(R.id.card_number_tv) as TextView
-        val cardName = findViewById<TextView>(R.id.card_name_top_tv) as TextView
+        val cardNumber = findViewById<TextView>(R.id.card_number_tv)
+        val cardName = findViewById<TextView>(R.id.card_name_top_tv)
+        val defaultBtn =
+            findViewById<androidx.appcompat.widget.AppCompatButton>(R.id.card_info_make_default_btn)
+
+        if (isDefault as Boolean)
+            defaultBtn.visibility = View.INVISIBLE
 
         if (idCard != null) {
-            cardNumber.text=numberCard!!
-            cardName.text=nameCard!!
+            cardNumber.text = numberCard!!
+            cardName.text = nameCard!!
         } else {
             finish()
         }
     }
 
-    fun doAddBalance(view: View){
-        val value = findViewById<EditText>(R.id.card_info_value_et).text.toString()
+    fun update(wallet: Wallet) {
+    }
 
-        if(value.toDouble() > 0) {
+    fun doAddBalance(view: View) {
+        val value = findViewById<EditText>(R.id.card_info_value_et).text.toString()
+        if (value.toDouble() > 0) {
+            var wallet = Wallet(null,null,null,null,null,value,null,null)
             apiClient.getApiService(baseContext)
-                .updateCard(idCard!!,Wallet(null, null, null, null, null, value, null),true)
+                .updateCard(idCard!!, wallet, true)
                 .enqueue(object : Callback<Wallet> {
                     override fun onFailure(call: Call<Wallet>, t: Throwable) {
                         Log.d("MEI", "${t.message}")
                         Toast.makeText(
-                            baseContext, "Update failed on.",
+                            baseContext, getString(R.string.update_failed),
                             Toast.LENGTH_SHORT
                         ).show()
                     }
@@ -65,12 +75,16 @@ class CardInfoActivity : AppCompatActivity() {
                     override fun onResponse(call: Call<Wallet>, response: Response<Wallet>) {
                         val registerResponse = response.body()
                         if (registerResponse != null) {
-                            Toast.makeText(baseContext, "Update succeed.", Toast.LENGTH_SHORT)
+                            Toast.makeText(
+                                baseContext,
+                                getString(R.string.update_success),
+                                Toast.LENGTH_SHORT
+                            )
                                 .show()
                             finish()
                         } else {
                             Toast.makeText(
-                                baseContext, "Update failed.",
+                                baseContext, getString(R.string.update_failed),
                                 Toast.LENGTH_SHORT
                             ).show()
                             Log.d("MEI", "${response.code()}")
@@ -80,7 +94,41 @@ class CardInfoActivity : AppCompatActivity() {
         }
     }
 
-    fun doDeleteCard(view: View){
+    fun setDefault(view: View) {
+        var updateDefault: WalletUpdateDefault = WalletUpdateDefault(true)
+        apiClient.getApiService(baseContext)
+            .updateCard(idCard!!, updateDefault)
+            .enqueue(object : Callback<Wallet> {
+                override fun onFailure(call: Call<Wallet>, t: Throwable) {
+                    Log.d("MEI", "${t.message}")
+                    Toast.makeText(
+                        baseContext, getString(R.string.update_failed),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+
+                override fun onResponse(call: Call<Wallet>, response: Response<Wallet>) {
+                    val registerResponse = response.body()
+                    if (registerResponse != null) {
+                        Toast.makeText(
+                            baseContext,
+                            getString(R.string.update_success),
+                            Toast.LENGTH_SHORT
+                        )
+                            .show()
+                        finish()
+                    } else {
+                        Toast.makeText(
+                            baseContext, getString(R.string.update_failed),
+                            Toast.LENGTH_SHORT
+                        ).show()
+                        Log.d("MEI", "${response.code()}")
+                    }
+                }
+            })
+    }
+
+    fun doDeleteCard(view: View) {
         apiClient.getApiService(baseContext)
             .deleteCard(idCard!!)
             .enqueue(object : Callback<Wallet> {
@@ -109,7 +157,7 @@ class CardInfoActivity : AppCompatActivity() {
             })
     }
 
-    fun doBackToWallet(view: View){
+    fun doBackToWallet(view: View) {
         finish()
     }
 }

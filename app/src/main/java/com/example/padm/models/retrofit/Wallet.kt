@@ -20,7 +20,10 @@ data class Wallet (
     var cvc:Int?,
 
     @SerializedName("value")
-    val value: String,
+    val value: String?,
+
+    @SerializedName("default")
+    val default: Boolean?,
 
     @SerializedName("user")
     val user: String?,

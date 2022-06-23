@@ -36,6 +36,8 @@ class HistoryAdapter(private val dataSet:ArrayList<HistoryRV>) : RecyclerView.Ad
         }
     }
 
+
+
     override fun onCreateViewHolder(viewGroup: ViewGroup, viewType: Int): HistoryHolder {
         val view = LayoutInflater.from(viewGroup.context)
             .inflate(R.layout.history_list_item, viewGroup, false)
