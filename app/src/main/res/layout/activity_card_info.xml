@@ -84,13 +84,17 @@
             android:layout_marginTop="20dp"
             android:orientation="horizontal">
 
-            <Button
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/card_info_add_value"
                 android:layout_margin="5dp"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
+                android:textColor="@color/white"
+                android:textFontWeight="900"
+                android:textSize="20sp"
                 android:text="@string/addBalance"
+                android:background="@drawable/button"
                 android:backgroundTint="@color/blueA"
                 android:onClick="doAddBalance"/>
 
@@ -104,6 +108,20 @@
                 android:onClick="doDeleteCard"/>
 
         </LinearLayout>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/card_info_make_default_btn"
+            android:layout_marginVertical="25dp"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:textColor="@color/white"
+            android:textFontWeight="900"
+            android:textSize="20sp"
+            android:text="@string/set_default"
+            android:background="@drawable/button"
+            android:backgroundTint="@color/red"
+            android:onClick="setDefault"/>
 
     </LinearLayout>
 

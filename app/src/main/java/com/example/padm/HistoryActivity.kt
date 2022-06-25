@@ -9,9 +9,7 @@ import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.RecyclerView
 import androidx.room.Room
-import com.example.padm.adapters.history.LevelOneAdapter
-import com.example.padm.adapters.history.LevelOneRV
-import com.example.padm.adapters.history.LevelTwoRV
+import com.example.padm.adapters.history.*
 import com.example.padm.models.retrofit.Route
 import com.example.padm.room.database.RouteDatabase
 import com.example.padm.utils.ApiClient
@@ -88,32 +86,43 @@ class HistoryActivity : AppCompatActivity() {
         }
 
         CoroutineScope(Dispatchers.IO).launch {
-            var historyArryLocal = db.routeDao().getAll()
-            var firstLevelAdapter = ArrayList<LevelOneRV>()
+            var historyArryLocal =
+                db.routeDao().getAll()
+                    .filter { it.finish === 1 }
+                    .sortedWith(compareByDescending { it.initialDateRote })
+            var historyAdapter = ArrayList<HistoryRV>()
+            var currentDate: String? = null;
             historyArryLocal.forEach { h ->
-                var secondLevel = LevelTwoRV(
-                    h.id,
-                    "",
-                    getDistance(h.distance ?: 0, this@HistoryActivity),
-                    getDuration(h.duration ?: 0, this@HistoryActivity),
-                    getComplete(toDate(h.initialDateRote)),
-                    getCost(h.cost ?: 0.0, this@HistoryActivity)
-                )
-                var find =
-                    firstLevelAdapter.firstOrNull { it.day === getDay(toDate(h.initialDateRote)) }
-                if (find != null) {
-                    find.history.add(secondLevel)
-                } else {
-                    var new = LevelOneRV(
-                        getDay(toDate(h.initialDateRote)),
-                        arrayListOf(secondLevel)
+                var itDate = getDay(toDate(h.initialDateRote))
+                if (currentDate === null || currentDate !== itDate) {
+                    historyAdapter.add(
+                        HistoryRV(
+                            itDate,
+                            h.id,
+                            "",
+                            getDistance(h.distance ?: 0, this@HistoryActivity),
+                            getDuration(h.duration ?: 0, this@HistoryActivity),
+                            getComplete(toDate(h.initialDateRote)),
+                            getCost(h.cost ?: 0.0, this@HistoryActivity)
+                        )
                     )
-                    firstLevelAdapter.add(new)
-                }
+                    currentDate = itDate
+                } else
+                    historyAdapter.add(
+                        HistoryRV(
+                            null,
+                            h.id,
+                            "",
+                            getDistance(h.distance ?: 0, this@HistoryActivity),
+                            getDuration(h.duration ?: 0, this@HistoryActivity),
+                            getComplete(toDate(h.initialDateRote)),
+                            getCost(h.cost ?: 0.0, this@HistoryActivity)
+                        )
+                    )
             }
             this@HistoryActivity.runOnUiThread(java.lang.Runnable {
                 val recyclerView = findViewById<RecyclerView>(R.id.history_list_rv)
-                recyclerView.adapter = LevelOneAdapter(firstLevelAdapter)
+                recyclerView.adapter = HistoryAdapter(historyAdapter)
             })
         }
     }
