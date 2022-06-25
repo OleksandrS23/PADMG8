@@ -79,7 +79,7 @@ class HistoryActivity : AppCompatActivity() {
     }
 
     private fun responseHistory(historyArray: List<Route>) {
-        if (historyArray.size === 0) {
+        if (historyArray.size !== 0) {
             historyArray.forEach { h ->
                 GlobalScope.launch {
                     db.routeDao().insert(getRouteRoom(h))
