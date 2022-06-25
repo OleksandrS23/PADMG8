@@ -1,33 +1,33 @@
 {
   "project_info": {
-    "project_number": "911286778401",
-    "project_id": "padm-e4f61",
-    "storage_bucket": "padm-e4f61.appspot.com"
+    "project_number": "520666229700",
+    "project_id": "projecto1-mei2022",
+    "storage_bucket": "projecto1-mei2022.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:911286778401:android:a2bf620a4fc63fb9628160",
+        "mobilesdk_app_id": "1:520666229700:android:c59df19c32d169e204d291",
         "android_client_info": {
-          "package_name": "com.example.padm"
+          "package_name": "com.example.windowlogin"
         }
       },
       "oauth_client": [
         {
-          "client_id": "911286778401-lmq4h8c4odcabh2al7o9j2du0omrhbb4.apps.googleusercontent.com",
+          "client_id": "520666229700-pd2rcrmqdnbmieu6j7iqlu42detmtpfn.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyAgS5g1U3ShYGms897zqNanAMzs9cpK8Gk"
+          "current_key": "AIzaSyCAZ2b5U4-zosVBjlC43cSXGGi9C9i0yPc"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "911286778401-lmq4h8c4odcabh2al7o9j2du0omrhbb4.apps.googleusercontent.com",
+              "client_id": "520666229700-pd2rcrmqdnbmieu6j7iqlu42detmtpfn.apps.googleusercontent.com",
               "client_type": 3
             }
           ]
