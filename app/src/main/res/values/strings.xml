@@ -76,4 +76,9 @@
     <string name="timeRunned">Time Runned</string>
     <string name="estimatedValue">Estimated Value:</string>
     <string name="goback">Return</string>
+    <string name="wrongCard">Wrong card information</string>
+    <string name="set_default">Set as default</string>
+    <string name="register_fail">Register failed</string>
+    <string name="update_failed">Updated failed!</string>
+    <string name="update_success">Updated!</string>
 </resources>

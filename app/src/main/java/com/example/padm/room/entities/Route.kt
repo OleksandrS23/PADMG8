@@ -25,9 +25,9 @@ data class Route(
     val finish: Int,
 
     /*@ColumnInfo(name = "user")
-    val user: User,*/
+    val user: User,
 
-    /*@ColumnInfo(name = "vehicle")
+    @ColumnInfo(name = "vehicle")
     val vehicle: Vehicle,*/
 
     @ColumnInfo(name = "distance")
