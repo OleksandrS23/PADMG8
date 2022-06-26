@@ -8,6 +8,7 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.example.padm.models.retrofit.AuthResponse
 import com.example.padm.models.retrofit.User
 import com.example.padm.models.retrofit.UserResquest
 import com.example.padm.utils.ApiClient
@@ -23,7 +24,7 @@ import retrofit2.Response
 
 class RegisterActivity : AppCompatActivity() {
 
-    private lateinit var auth: FirebaseAuth
+    //private lateinit var auth: FirebaseAuth
     val db = Firebase.firestore
 
     private lateinit var sessionManager: ApiSessionManager
@@ -32,7 +33,7 @@ class RegisterActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_register)
-        auth = Firebase.auth
+        //auth = Firebase.auth
 
         apiClient = ApiClient()
         sessionManager = ApiSessionManager(baseContext)
@@ -50,16 +51,25 @@ class RegisterActivity : AppCompatActivity() {
             if (password.length>=6 && Validations().isValidPassword(password) && password == passwordConfirm) {
                 //FIRST: GET TOKEN OUR API
                 apiClient.getApiService(baseContext).register(UserResquest(name, email, date,password))
-                    .enqueue(object : Callback<User> {
-                        override fun onFailure(call: Call<User>, t: Throwable) {
+                    .enqueue(object : Callback<AuthResponse> {
+                        override fun onFailure(call: Call<AuthResponse>, t: Throwable) {
                             Toast.makeText(baseContext, "Register failed.",
                                 Toast.LENGTH_SHORT).show()
                         }
 
-                        override fun onResponse(call: Call<User>, response: Response<User>) {
+                        override fun onResponse(call: Call<AuthResponse>, response: Response<AuthResponse>) {
                             val registerResponse = response.body()
+                            if (response.code() === 201) {
 
-                            if (registerResponse != null) {
+                                sessionManager.saveAuthToken(registerResponse!!.token)
+
+                                Toast.makeText(baseContext, "Success.",
+                                    Toast.LENGTH_SHORT).show()
+
+                                val intent = Intent(this@RegisterActivity, RouteActivity::class.java)
+                                startActivityForResult(intent,2)
+                                finish()
+                                /*
                                 //SECOND: REGIST ON FIREBASE
                                 auth.createUserWithEmailAndPassword(email, password)
                                     .addOnCompleteListener(this@RegisterActivity) { task ->
@@ -81,6 +91,7 @@ class RegisterActivity : AppCompatActivity() {
                                                 Toast.LENGTH_SHORT).show()
                                         }
                                     }
+                                 */
                             } else {
                                 Toast.makeText(baseContext, "Register failed.",
                                     Toast.LENGTH_SHORT).show()

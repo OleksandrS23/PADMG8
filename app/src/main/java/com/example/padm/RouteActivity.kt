@@ -337,7 +337,7 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
 
                 override fun onResponse(call: Call<Route>, response: Response<Route>) {
                     if (response.code() != 201) {
-                        Log.d("CREATION-OF-ROUTE", "ERROR")
+                        Log.d("CREATION-OF-ROUTE", response.message().toString())
                     }else{
                         //Set the cost trip
                         Log.d("CREATION-OF-ROUTE", "COST " + response.body()?.cost.toString())

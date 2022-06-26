@@ -10,9 +10,12 @@ interface AuthService {
     @POST(Constants.API_BASE_URL + "auth/login")
     fun login(@Body req: AuthRequest): Call<AuthResponse>
 
+    @POST(Constants.API_BASE_URL + "auth/resetPassword")
+    fun resetPassword(@Body req: AuthResetPassword) : Call<String>
+
     @GET(Constants.API_BASE_URL + "auth")
     fun login(@Header("Authorization") token: String): Call<User>
 
     @POST(Constants.API_BASE_URL + "users")
-    fun register(@Body req: UserResquest): Call<User>
+    fun register(@Body req: UserResquest): Call<AuthResponse>
 }
