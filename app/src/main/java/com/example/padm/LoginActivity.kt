@@ -28,6 +28,7 @@ class LoginActivity : AppCompatActivity() {
 
     private lateinit var sessionManager: ApiSessionManager
     private lateinit var apiClient: ApiClient
+    private lateinit var forgotPassword: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,6 +37,12 @@ class LoginActivity : AppCompatActivity() {
 
         apiClient = ApiClient()
         sessionManager = ApiSessionManager(baseContext)
+
+        forgotPassword = findViewById(R.id.login_resetpw_tv)
+        forgotPassword.setOnClickListener {
+            val intent = Intent(this@LoginActivity, ResetPasswordActivity::class.java)
+            startActivity(intent)
+        }
     }
 
     fun doLogin(view: View) {
@@ -56,10 +63,14 @@ class LoginActivity : AppCompatActivity() {
 
                         override fun onResponse(call: Call<AuthResponse>, response: Response<AuthResponse>) {
                             val loginResponse = response.body()
-
-                            if (loginResponse != null) {
-                                sessionManager.saveAuthToken(loginResponse.token)
+                            Log.d("LoginResponse", loginResponse.toString())
+                            if (response.code() === 201) {
+                                sessionManager.saveAuthToken(loginResponse!!.token)
+                                val intent = Intent(this@LoginActivity, RouteActivity::class.java)
+                                startActivityForResult(intent,2)
+                                finish()
                                 //SECOND: AUTH TROUGH FIREBASE
+                                /*
                                 auth.signInWithEmailAndPassword(email, password)
                                     .addOnCompleteListener(this@LoginActivity) { task ->
                                         if (task.isSuccessful) {
@@ -74,6 +85,7 @@ class LoginActivity : AppCompatActivity() {
                                             Toast.makeText(this@LoginActivity,getString(R.string.WrongPassword), Toast.LENGTH_SHORT).show()
                                         }
                                     }
+                                 */
                             } else {
                                 findViewById<TextView>(R.id.login_wrongPw_tv).visibility = View.VISIBLE
                                 Toast.makeText(this@LoginActivity,getString(R.string.WrongPassword), Toast.LENGTH_SHORT).show()

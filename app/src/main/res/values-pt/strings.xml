@@ -81,4 +81,6 @@
     <string name="register_fail">Registo falhou</string>
     <string name="update_failed">Atualização falhou!</string>
     <string name="update_success">Atualizado!</string>
+    <string name="reset_password">Atualizar Password</string>
+    <string name="resetInfo">Introduza o seu email para poder receber um email para a atualização da password.</string>
 </resources>
