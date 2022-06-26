@@ -76,4 +76,9 @@
     <string name="timeRunned">Tempo Decorrido</string>
     <string name="estimatedValue">Valor Estimado:</string>
     <string name="goback">Voltar</string>
+    <string name="wrongCard">Informação do cartão errada</string>
+    <string name="set_default">Definida por defeito</string>
+    <string name="register_fail">Registo falhou</string>
+    <string name="update_failed">Atualização falhou!</string>
+    <string name="update_success">Atualizado!</string>
 </resources>
