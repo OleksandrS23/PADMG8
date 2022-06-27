@@ -26,7 +26,7 @@ class ResetPasswordActivity : AppCompatActivity() {
     }
 
     fun doResetPassword(view: View) {
-        val email = findViewById<TextView>(R.id.login_password_et).text.toString().trim{it <= ' '}
+        val email = findViewById<TextView>(R.id.recover_email_et).text.toString().trim{it <= ' '}
         if(email.isEmpty()){
             Toast.makeText(this@ResetPasswordActivity, "Enter the email address.", Toast.LENGTH_SHORT).show()
         }else{
@@ -50,5 +50,9 @@ class ResetPasswordActivity : AppCompatActivity() {
                     }
                 })
         }
+    }
+
+    fun goToLogin(view: View) {
+        finish()
     }
 }
