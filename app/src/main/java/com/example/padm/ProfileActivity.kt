@@ -14,6 +14,8 @@ import com.example.padm.utils.ApiClient
 import com.example.padm.utils.ApiSessionManager
 import com.example.padm.utils.DateFormat.Companion.getDateAPI
 import com.example.padm.utils.DatePickerFragment
+import com.google.firebase.auth.ktx.auth
+import com.google.firebase.ktx.Firebase
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -27,6 +29,13 @@ class ProfileActivity : AppCompatActivity() {
         setContentView(R.layout.activity_profile)
         sessionManager = ApiSessionManager(baseContext)
         apiClient = ApiClient()
+        if(Firebase.auth.currentUser == null){
+            sessionManager.clearAuthToken()
+            Toast.makeText(this,getString(R.string.sessionExpired), Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, LoginActivity::class.java)
+            startActivity(intent)
+            finish()
+        }
         getProfile()
     }
 

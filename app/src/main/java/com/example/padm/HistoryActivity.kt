@@ -1,11 +1,13 @@
 package com.example.padm
 
 import android.annotation.SuppressLint
+import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.NetworkInfo
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.RecyclerView
 import androidx.room.Room
@@ -21,6 +23,8 @@ import com.example.padm.utils.DateFormat.Companion.toDate
 import com.example.padm.utils.TripDataFormat.Companion.getCost
 import com.example.padm.utils.TripDataFormat.Companion.getDistance
 import com.example.padm.utils.TripDataFormat.Companion.getDuration
+import com.google.firebase.auth.ktx.auth
+import com.google.firebase.ktx.Firebase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
@@ -52,8 +56,17 @@ class HistoryActivity : AppCompatActivity() {
         val connectivityManager = getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager
         if (connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_MOBILE)!!.state == NetworkInfo.State.CONNECTED ||
             connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_WIFI)!!.state == NetworkInfo.State.CONNECTED
-        )
-            getHistory()
+        ){
+            if(Firebase.auth.currentUser == null){
+                sessionManager.clearAuthToken()
+                Toast.makeText(this,getString(R.string.sessionExpired), Toast.LENGTH_SHORT).show()
+                val intent = Intent(this, LoginActivity::class.java)
+                startActivity(intent)
+                finish()
+            }else{
+                getHistory()
+            }
+        }
         else
             responseHistory(listOf())
     }

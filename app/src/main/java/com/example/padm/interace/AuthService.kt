@@ -14,5 +14,5 @@ interface AuthService {
     fun login(@Header("Authorization") token: String): Call<User>
 
     @POST(Constants.API_BASE_URL + "users")
-    fun register(@Body req: UserResquest): Call<User>
+    fun register(@Body req: UserResquest): Call<AuthResponse>
 }
