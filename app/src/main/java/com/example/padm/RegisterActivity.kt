@@ -8,7 +8,6 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.example.padm.models.retrofit.AuthResponse
 import com.example.padm.models.retrofit.User
 import com.example.padm.models.retrofit.UserResquest
 import com.example.padm.utils.ApiClient
@@ -24,7 +23,7 @@ import retrofit2.Response
 
 class RegisterActivity : AppCompatActivity() {
 
-    //private lateinit var auth: FirebaseAuth
+    private lateinit var auth: FirebaseAuth
     val db = Firebase.firestore
 
     private lateinit var sessionManager: ApiSessionManager
@@ -33,7 +32,7 @@ class RegisterActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_register)
-        //auth = Firebase.auth
+        auth = Firebase.auth
 
         apiClient = ApiClient()
         sessionManager = ApiSessionManager(baseContext)
@@ -45,6 +44,7 @@ class RegisterActivity : AppCompatActivity() {
         var date = findViewById<TextView>(R.id.register_date_et).text.toString()
         var password = findViewById<EditText>(R.id.register_password_et).text.toString()
         var passwordConfirm = findViewById<EditText>(R.id.register_passwordConfirm_et).text.toString()
+        val sharedPref = DataUtils.getSharedPreferences(this)
 
         Log.d("MEI","${email}, ${name}, ${date}, ${password}, ${passwordConfirm}")
         if(Validations().isValidString(email)) {
@@ -59,39 +59,28 @@ class RegisterActivity : AppCompatActivity() {
 
                         override fun onResponse(call: Call<AuthResponse>, response: Response<AuthResponse>) {
                             val registerResponse = response.body()
-                            if (response.code() === 201) {
 
-                                sessionManager.saveAuthToken(registerResponse!!.token)
-
-                                Toast.makeText(baseContext, "Success.",
-                                    Toast.LENGTH_SHORT).show()
-
-                                val intent = Intent(this@RegisterActivity, RouteActivity::class.java)
-                                startActivityForResult(intent,2)
-                                finish()
-                                /*
-                                //SECOND: REGIST ON FIREBASE
-                                auth.createUserWithEmailAndPassword(email, password)
+                            if (registerResponse != null) {
+                                auth.signInWithEmailAndPassword(email, password)
                                     .addOnCompleteListener(this@RegisterActivity) { task ->
                                         if (task.isSuccessful) {
-                                            val uid = task.result.user?.uid
-
-                                            db.collection("users").document(uid!!)
-                                                .set(User(registerResponse.id, registerResponse.admin, registerResponse.name, registerResponse.email, registerResponse.birthday))
-                                                .addOnSuccessListener {
-                                                    val returnIntent = Intent()
-                                                    returnIntent.putExtra("email",email)
-                                                    setResult(RESULT_OK,returnIntent)
-                                                    Toast.makeText(this@RegisterActivity,getString(R.string.registredSucc),Toast.LENGTH_SHORT).show()
-                                                    finish()}
-                                                .addOnFailureListener { e -> Log.w("MEI", "Error writing document", e) }
-
+                                            sessionManager.saveAuthToken(registerResponse.token)
+                                            sharedPref.edit().putBoolean("auth",true).commit()
+                                            Toast.makeText(this@RegisterActivity,getString(R.string.authSuccess), Toast.LENGTH_SHORT).show()
+                                            val intent = Intent(this@RegisterActivity, RouteActivity::class.java)
+                                            //intent.putExtra("name",this.name)
+                                            startActivityForResult(intent,2)
+                                            finish()
                                         } else {
-                                            Toast.makeText(baseContext, "Register failed.",
-                                                Toast.LENGTH_SHORT).show()
+                                            findViewById<TextView>(R.id.login_wrongPw_tv).visibility = View.VISIBLE
+                                            Toast.makeText(this@RegisterActivity,getString(R.string.WrongPassword), Toast.LENGTH_SHORT).show()
                                         }
                                     }
-                                 */
+                                val returnIntent = Intent()
+                                returnIntent.putExtra("email",email)
+                                setResult(RESULT_OK,returnIntent)
+                                Toast.makeText(this@RegisterActivity,getString(R.string.registredSucc),Toast.LENGTH_SHORT).show()
+                                finish()
                             } else {
                                 Toast.makeText(baseContext, "Register failed.",
                                     Toast.LENGTH_SHORT).show()

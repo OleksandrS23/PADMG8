@@ -2,6 +2,7 @@ package com.example.padm
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -11,6 +12,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.room.Room
@@ -29,6 +31,8 @@ import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.*
+import com.google.firebase.auth.ktx.auth
+import com.google.firebase.ktx.Firebase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -62,8 +66,16 @@ class TripActivity : AppCompatActivity(), OnMapReadyCallback {
 
             if (isOnline())
                 getTrip()
-            else
-                responseTrip(null)
+            else {
+                if (Firebase.auth.currentUser == null) {
+                    Toast.makeText(this, getString(R.string.sessionExpired), Toast.LENGTH_SHORT)
+                        .show()
+                    val intent = Intent(this, LoginActivity::class.java)
+                    startActivity(intent)
+                    finish()
+                } else
+                    responseTrip(null)
+            }
         } else {
             finish()
         }
@@ -100,63 +112,65 @@ class TripActivity : AppCompatActivity(), OnMapReadyCallback {
                     override fun onResponse(call: Call<Locations>, response: Response<Locations>) {
                         val responseTripPositions = response.body()
                         if (responseTripPositions != null) {
-                            var points: ArrayList<LatLng> = ArrayList()
-                            val b = LatLngBounds.Builder()
-                            var point: LatLng = LatLng(0.0, 0.0)
-                            responseTripPositions.points.forEach {
-                                point = LatLng(it.point[1], it.point[0])
-                                points.add(point)
-                                b.include(point)
-                            }
-                            //CREATE POLYLINE
-                            val polylineOptions = PolylineOptions();
-                            polylineOptions.addAll(points)
-                            polylineOptions
-                                .width(5.0F)
-                                .color(Color.RED)
-                                .clickable(false)
-                            //ADD POLYLINE
-                            mMap.addPolyline(polylineOptions)
+                            if(responseTripPositions.locations.size > 0) {
+                                var points: ArrayList<LatLng> = ArrayList()
+                                val b = LatLngBounds.Builder()
+                                var point: LatLng = LatLng(0.0, 0.0)
+                                responseTripPositions.locations.forEach {
+                                    point = LatLng(it.point[1], it.point[0])
+                                    points.add(point)
+                                    b.include(point)
+                                }
+                                //CREATE POLYLINE
+                                val polylineOptions = PolylineOptions();
+                                polylineOptions.addAll(points)
+                                polylineOptions
+                                    .width(5.0F)
+                                    .color(Color.RED)
+                                    .clickable(false)
+                                //ADD POLYLINE
+                                mMap.addPolyline(polylineOptions)
 
-                            //FIRST POINT
-                            mMap.addMarker(
-                                MarkerOptions()
-                                    .position(
-                                        LatLng(
-                                            responseTripPositions.points[0].point[1],
-                                            responseTripPositions.points[0].point[0]
+                                //FIRST POINT
+                                mMap.addMarker(
+                                    MarkerOptions()
+                                        .position(
+                                            LatLng(
+                                                responseTripPositions.locations[0].point[1],
+                                                responseTripPositions.locations[0].point[0]
+                                            )
                                         )
-                                    )
-                                    .icon(
-                                        bitmapDescriptorFromVector(
-                                            this@TripActivity,
-                                            R.drawable.ic_baseline_adjust_24
+                                        .icon(
+                                            bitmapDescriptorFromVector(
+                                                this@TripActivity,
+                                                R.drawable.ic_baseline_adjust_24
+                                            )
                                         )
-                                    )
-                                    .title("Start")
-                            )
-                            //LAST POINT
-                            mMap.addMarker(
-                                MarkerOptions()
-                                    .position(point)
-                                    .icon(
-                                        bitmapDescriptorFromVector(
-                                            this@TripActivity,
-                                            R.drawable.ic_baseline_emoji_flags_24
-                                        )
-                                    )
-                                    .title("End")
-                            )
-
-                            val bounds = b.build()
-                            mMap.animateCamera(
-                                CameraUpdateFactory.newLatLngBounds(
-                                    bounds,
-                                    fragment.measuredWidth,
-                                    fragment.measuredHeight,
-                                    50
+                                        .title("Start")
                                 )
-                            )
+                                //LAST POINT
+                                mMap.addMarker(
+                                    MarkerOptions()
+                                        .position(point)
+                                        .icon(
+                                            bitmapDescriptorFromVector(
+                                                this@TripActivity,
+                                                R.drawable.ic_baseline_emoji_flags_24
+                                            )
+                                        )
+                                        .title("End")
+                                )
+
+                                val bounds = b.build()
+                                mMap.animateCamera(
+                                    CameraUpdateFactory.newLatLngBounds(
+                                        bounds,
+                                        fragment.measuredWidth,
+                                        fragment.measuredHeight,
+                                        50
+                                    )
+                                )
+                            }
                         } else {
                             Log.d("TRIP", call.toString() + "||" + response.toString())
                             //finish()

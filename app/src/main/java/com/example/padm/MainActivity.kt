@@ -2,13 +2,19 @@ package com.example.padm
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.animation.Animation
 import android.view.animation.AnimationUtils
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.padm.utils.ApiClient
 import com.example.padm.utils.ApiSessionManager
+import com.google.android.gms.tasks.OnCompleteListener
+import com.google.firebase.auth.ktx.auth
+import com.google.firebase.ktx.Firebase
+import com.google.firebase.messaging.FirebaseMessaging
 
 class MainActivity : AppCompatActivity() {
     private lateinit var sessionManager: ApiSessionManager
@@ -21,7 +27,6 @@ class MainActivity : AppCompatActivity() {
 
         apiClient = ApiClient()
         sessionManager = ApiSessionManager(baseContext)
-
         val logo = findViewById<ImageView>(R.id.loginLogo)
         val markText = findViewById<TextView>(R.id.markText)
         val animationMotion = AnimationUtils.loadAnimation(this@MainActivity, R.anim.anim_logo)
@@ -33,8 +38,10 @@ class MainActivity : AppCompatActivity() {
             override fun onAnimationStart(animation: Animation?) {}
             override fun onAnimationEnd(animation: Animation?) {
 
-                if(sessionManager.fetchAuthToken() !== null){
+                if(sessionManager.fetchAuthToken() !== null && Firebase.auth.currentUser !== null){
                     intent = Intent(this@MainActivity, RouteActivity::class.java)
+                }else{
+                    sessionManager.clearAuthToken()
                 }
 
                 startActivity(intent)
