@@ -1,0 +1,68 @@
+{
+  "project_info": {
+    "project_number": "968065044781",
+    "project_id": "mei2022",
+    "storage_bucket": "mei2022.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:968065044781:android:b77545fb0116c0c67043a4",
+        "android_client_info": {
+          "package_name": "com.example.aula1"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "968065044781-v92uml2dhkqu6c47c5l1q85q1dvfleqp.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "YOUR_GOOGLE_API_KEY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "968065044781-v92uml2dhkqu6c47c5l1q85q1dvfleqp.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:968065044781:android:063c7be3db5a509f7043a4",
+        "android_client_info": {
+          "package_name": "com.example.padm"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "968065044781-v92uml2dhkqu6c47c5l1q85q1dvfleqp.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "YOUR_GOOGLE_API_KEY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "968065044781-v92uml2dhkqu6c47c5l1q85q1dvfleqp.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
