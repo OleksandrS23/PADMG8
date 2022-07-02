@@ -4,9 +4,9 @@ import com.example.padm.models.retrofit.User
 import com.google.gson.annotations.SerializedName
 
 data class AuthResponse(
-    @SerializedName("access_token")
+    @SerializedName("token")
     val token: String,
 
     @SerializedName("user")
-    var user: User
+    var user: User?
 )
