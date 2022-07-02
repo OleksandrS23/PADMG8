@@ -1,5 +1,6 @@
 package com.example.padm
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -12,6 +13,8 @@ import com.example.padm.models.retrofit.CardRequest
 import com.example.padm.models.retrofit.Wallet
 import com.example.padm.utils.ApiClient
 import com.example.padm.utils.ApiSessionManager
+import com.google.firebase.auth.ktx.auth
+import com.google.firebase.ktx.Firebase
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -32,6 +35,13 @@ class CardInfoActivity : AppCompatActivity() {
 
         apiClient = ApiClient()
         sessionManager = ApiSessionManager(baseContext)
+        if(Firebase.auth.currentUser == null){
+            sessionManager.clearAuthToken()
+            Toast.makeText(this,getString(R.string.sessionExpired), Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, LoginActivity::class.java)
+            startActivity(intent)
+            finish()
+        }
 
         idCard = intent.getStringExtra("id")
         numberCard = intent.getStringExtra("cardNumber")

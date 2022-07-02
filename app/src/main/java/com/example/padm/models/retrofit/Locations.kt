@@ -13,5 +13,5 @@ data class LocationsPart(
 
 data class Locations(
     @SerializedName("locations")
-    val points: ArrayList<LocationsPart>,
+    val locations: ArrayList<LocationsPart>,
 )

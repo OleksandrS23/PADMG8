@@ -8,5 +8,8 @@ data class PositionRequest(
     var locations: ArrayList<Location>,
 
     @SerializedName("rote")
-    var routeId: String
+    var routeId: String,
+
+    @SerializedName("pushNotificationToken")
+    var token: String?
 )

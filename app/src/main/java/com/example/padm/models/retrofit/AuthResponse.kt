@@ -7,8 +7,6 @@ data class AuthResponse(
     @SerializedName("token")
     val token: String,
 
-    /*
     @SerializedName("user")
     var user: User?
-    */
 )

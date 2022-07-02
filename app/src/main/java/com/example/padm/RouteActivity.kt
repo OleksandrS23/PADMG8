@@ -26,6 +26,10 @@ import com.google.zxing.integration.android.IntentResult
 import android.location.Location
 import com.example.padm.models.retrofit.*
 import com.example.padm.utils.ImageUtils.ImageUtils
+import com.google.android.gms.tasks.OnCompleteListener
+import com.google.firebase.auth.ktx.auth
+import com.google.firebase.ktx.Firebase
+import com.google.firebase.messaging.FirebaseMessaging
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -73,12 +77,25 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
     private var count : Int = 0
     private var routeLocations: ArrayList<com.example.padm.models.retrofit.Location> = ArrayList<com.example.padm.models.retrofit.Location>()
 
+    //Push Notification Token
+    private var token: String? = null
+
     companion object {
         private const val LOCATION_PERMISSION_REQUEST_CODE = 1
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        if(Firebase.auth.currentUser == null){
+            sessionManager.clearAuthToken()
+            Toast.makeText(this,getString(R.string.sessionExpired), Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, LoginActivity::class.java)
+            startActivity(intent)
+            finish()
+        }
+
+        getPushToken()
 
         binding = ActivityRouteBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -233,6 +250,17 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
         }
     }
 
+    fun getPushToken() {
+        FirebaseMessaging.getInstance().token
+            .addOnCompleteListener(OnCompleteListener { task ->
+                if (!task.isSuccessful) {
+                    Log.w("Main", "getInstanceId failed", task.exception)
+                    return@OnCompleteListener
+                }
+                token = task.result?.toString()!!
+            })
+    }
+
     //Set the Dialog to Finish the trip
     fun setFinalizeTripDialogs(view: View) {
         //Hide the Start and Stop Button
@@ -254,7 +282,7 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
             isOverTrip = false
             pauseChronometer()
 
-            apiClient.getApiService(baseContext).closeRoute(routeId, PositionRequest(routeLocations, routeId))
+            apiClient.getApiService(baseContext).closeRoute(routeId, PositionRequest(routeLocations, routeId, token))
                 .enqueue(object : Callback<Any> {
                     override fun onFailure(call: Call<Any>, t: Throwable) {
                         routeLocations = ArrayList()
@@ -270,6 +298,7 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
 
                             val intent = Intent(this@RouteActivity, HistoryActivity::class.java)
                             startActivity(intent)
+                            finish()
                         }
                     }
                 })
@@ -328,7 +357,7 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
 
     //Call the service to save the locations of the route
     fun saveLocationsOfTheRoute(){
-        apiClient.getApiService(baseContext).saveLocations(PositionRequest(routeLocations, routeId))
+        apiClient.getApiService(baseContext).saveLocations(PositionRequest(routeLocations, routeId, null))
             .enqueue(object : Callback<Route> {
                 override fun onFailure(call: Call<Route>, t: Throwable) {
                     routeLocations = ArrayList()
