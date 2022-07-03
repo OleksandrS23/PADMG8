@@ -30,13 +30,7 @@ class CardActivity : AppCompatActivity() {
 
         apiClient = ApiClient()
         sessionManager = ApiSessionManager(baseContext)
-        if(Firebase.auth.currentUser == null){
-            sessionManager.clearAuthToken()
-            Toast.makeText(this,getString(R.string.sessionExpired), Toast.LENGTH_SHORT).show()
-            val intent = Intent(this, LoginActivity::class.java)
-            startActivity(intent)
-            finish()
-        }
+        sessionManager.loggedInProtect(this)
     }
 
     fun doAddCard(view: View) {

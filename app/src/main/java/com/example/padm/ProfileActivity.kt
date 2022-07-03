@@ -29,13 +29,7 @@ class ProfileActivity : AppCompatActivity() {
         setContentView(R.layout.activity_profile)
         sessionManager = ApiSessionManager(baseContext)
         apiClient = ApiClient()
-        if(Firebase.auth.currentUser == null){
-            sessionManager.clearAuthToken()
-            Toast.makeText(this,getString(R.string.sessionExpired), Toast.LENGTH_SHORT).show()
-            val intent = Intent(this, LoginActivity::class.java)
-            startActivity(intent)
-            finish()
-        }
+        sessionManager.loggedInProtect(this)
         getProfile()
     }
 
@@ -43,7 +37,6 @@ class ProfileActivity : AppCompatActivity() {
         var email = findViewById<EditText>(R.id.profile_email_et)
         var username = findViewById<EditText>(R.id.profile_username_et)
         var birthday = findViewById<TextView>(R.id.profile_birthday_et)
-
         apiClient.getApiService(baseContext).login(token = "Bearer ${sessionManager.fetchAuthToken()}")
             .enqueue(object : Callback<User> {
                 override fun onFailure(call: Call<User>, t: Throwable) {
@@ -95,8 +88,7 @@ class ProfileActivity : AppCompatActivity() {
     }
 
     fun goActivityUser(view: View) {
-        val intent = Intent(this@ProfileActivity, UserActivity::class.java)
-        startActivity(intent)
+        finish()
     }
 
     fun submit(view: View) {

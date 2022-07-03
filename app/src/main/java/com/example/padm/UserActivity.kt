@@ -19,18 +19,8 @@ class UserActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_user)
         sessionManager = ApiSessionManager(baseContext)
+        sessionManager.loggedInProtect(this)
         apiClient = ApiClient()
-        if (Firebase.auth.currentUser == null) {
-            sessionManager.clearAuthToken()
-            Toast.makeText(
-                this@UserActivity,
-                getString(R.string.sessionExpired),
-                Toast.LENGTH_SHORT
-            ).show()
-            val intent = Intent(this@UserActivity, LoginActivity::class.java)
-            startActivity(intent)
-            finish()
-        }
     }
 
     fun doLogout(view: View) {
