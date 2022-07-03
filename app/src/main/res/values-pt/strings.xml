@@ -11,7 +11,7 @@
     <string name="history">Histórico</string>
     <string name="wallet">Carteira</string>
     <string name="logout">Terminar Sessão</string>
-    <string name="user">Utilizador:</string>
+    <string name="user">Utilizador</string>
     <string name="username">Nome de utilizador:</string>
     <string name="save">Guardar</string>
     <string name="cancel">Cancelar</string>
@@ -21,7 +21,7 @@
     <string name="birthday">Data de nascimento:</string>
     <string name="back">Retroceder</string>
     <string name="passwordConfirDots">Confirmar palavra-passe:</string>
-    <string name="userDots">Utilizador:</string>
+    <string name="userDots">Nome:</string>
     <string name="dateDots">Data:</string>
     <string name="birthDateDots">Data de nascimento:</string>
     <string name="register">Registar</string>

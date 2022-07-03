@@ -46,22 +46,6 @@ class LoginActivity : AppCompatActivity() {
 
         if(Validations().isValidString(email)) {
             if(password.length>=6 && Validations().isValidPassword(password)){
-                /*auth.signInWithEmailAndPassword(email, password)
-                    .addOnCompleteListener(this@LoginActivity) { task ->
-                        if (task.isSuccessful) {
-                            val token = auth.currentUser?.getIdToken(true)
-                            sessionManager.saveAuthToken(token.toString())
-                            sharedPref.edit().putBoolean("auth",true).commit()
-                            Toast.makeText(this@LoginActivity,getString(R.string.authSuccess), Toast.LENGTH_SHORT).show()
-                            val intent = Intent(this@LoginActivity, RouteActivity::class.java)
-                            //intent.putExtra("name",this.name)
-                            startActivityForResult(intent,2)
-                            finish()
-                        } else {
-                            findViewById<TextView>(R.id.login_wrongPw_tv).visibility = View.VISIBLE
-                            Toast.makeText(this@LoginActivity,getString(R.string.WrongPassword), Toast.LENGTH_SHORT).show()
-                        }
-                    }*/
                 //FIRST: GET TOKEN OUR API
                 apiClient.getApiService(baseContext).login(AuthRequest(email, password))
                     .enqueue(object : Callback<AuthResponse> {
