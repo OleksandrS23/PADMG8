@@ -3,6 +3,7 @@ package com.example.padm
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.location.Location
 import android.os.Bundle
 import android.os.SystemClock
 import android.util.Log
@@ -12,27 +13,28 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import com.example.padm.adapters.route.CustomMarkerInfo
 import com.example.padm.databinding.ActivityRouteBinding
+import com.example.padm.models.retrofit.*
 import com.example.padm.utils.ApiClient
 import com.example.padm.utils.ApiSessionManager
+import com.example.padm.utils.ImageUtils.ImageUtils
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
+import com.google.android.gms.maps.GoogleMap.OnInfoWindowClickListener
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.*
-import com.google.zxing.integration.android.IntentIntegrator
-import com.google.zxing.integration.android.IntentResult
-import android.location.Location
-import com.example.padm.models.retrofit.*
-import com.example.padm.utils.ImageUtils.ImageUtils
 import com.google.android.gms.tasks.OnCompleteListener
 import com.google.firebase.auth.ktx.auth
 import com.google.firebase.ktx.Firebase
 import com.google.firebase.messaging.FirebaseMessaging
+import com.google.zxing.integration.android.IntentIntegrator
+import com.google.zxing.integration.android.IntentResult
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
+
 
 class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarkerClickListener  {
 
@@ -459,16 +461,15 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
                     if (response.isSuccessful) {
                         if(responseVehicles != null){
                             responseVehicles.forEach{ h ->
-
+                                Log.d("VEHICLE CALL", h.toString())
                                 //Add an marker
                                 val markLatLng = LatLng(h.lastLocation!!.coordinates[0], h.lastLocation.coordinates[1])
 
                                 mMap.addMarker(MarkerOptions()
                                     .position(markLatLng)
-                                    .title("Bike Point")
+                                    .title(h.nQuadro)
                                     .icon(ImageUtils().bitmapDescriptorFromVector(applicationContext, R.drawable.ic_bike_marker)))
                                 mMap.setInfoWindowAdapter(CustomMarkerInfo(this@RouteActivity, h))
-
                             }
                         }
                     }else{
