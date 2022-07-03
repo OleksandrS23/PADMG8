@@ -44,7 +44,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:paddingBottom="5dp"
-                android:text="Quadro"
+                android:text="@string/frame"
                 android:textColor="@color/gray"
                 android:textSize="15dp"
                 android:textStyle="bold" />
@@ -54,7 +54,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:paddingBottom="15dp"
-                android:text="XQ4DF - 23"
+                android:text="-"
                 android:textColor="@color/black"
                 android:textSize="15dp"
                 android:textStyle="bold" />
@@ -64,7 +64,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:paddingBottom="5dp"
-                android:text="Capacidade"
+                android:text="@string/capacity"
                 android:textColor="@color/gray"
                 android:textSize="15dp"
                 android:textStyle="bold" />
@@ -74,7 +74,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:paddingBottom="15dp"
-                android:text="1 Pessoa"
+                android:text="-"
                 android:textColor="@color/black"
                 android:textSize="15dp"
                 android:textStyle="bold" />
@@ -84,7 +84,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:paddingBottom="5dp"
-                android:text="Estado"
+                android:text="@string/status"
                 android:textColor="@color/gray"
                 android:textSize="15dp"
                 android:textStyle="bold" />
@@ -97,7 +97,7 @@
                 android:background="@drawable/oval_rectangle"
                 android:gravity="center"
                 android:padding="5dp"
-                android:text="Livre"
+                android:text="-"
                 android:textColor="@color/white"
                 android:textSize="15dp"
                 android:textStyle="bold" />
@@ -107,7 +107,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:paddingBottom="5dp"
-                android:text="Estado"
+                android:text="@string/price"
                 android:textColor="@color/gray"
                 android:textSize="15dp"
                 android:textStyle="bold" />
@@ -117,7 +117,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:paddingBottom="15dp"
-                android:text="0.5€"
+                android:text="-"
                 android:textColor="@color/black"
                 android:textSize="15dp"
                 android:textStyle="bold" />
