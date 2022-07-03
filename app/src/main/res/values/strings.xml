@@ -8,7 +8,7 @@
     <string name="register">Register</string>
     <string name="user">User</string>
     <string name="passwordConfirDots">Confirm Password:</string>
-    <string name="userDots">User:</string>
+    <string name="userDots">Name:</string>
     <string name="dateDots">Date:</string>
     <string name="birthDateDots">Birth Date:</string>
     <string name="account">Account</string>
