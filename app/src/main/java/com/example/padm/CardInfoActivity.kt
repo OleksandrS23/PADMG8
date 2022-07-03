@@ -64,9 +64,6 @@ class CardInfoActivity : AppCompatActivity() {
         }
     }
 
-    fun update(wallet: Wallet) {
-    }
-
     fun doAddBalance(view: View) {
         val value = findViewById<EditText>(R.id.card_info_value_et).text.toString()
         if (value.toDouble() > 0) {
