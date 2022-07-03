@@ -81,4 +81,5 @@
     <string name="register_fail">Register failed</string>
     <string name="update_failed">Updated failed!</string>
     <string name="update_success">Updated!</string>
+    <string name="status">Status</string>
 </resources>

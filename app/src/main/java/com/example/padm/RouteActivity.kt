@@ -143,7 +143,6 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
             requestCode, resultCode, data
         )
 
-
         //If exists any value, verify if the code is valid and if it's valid then run the following logic
         if (intentResult.contents != null) {
 
@@ -176,7 +175,6 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
 
     //Set the Dialog to confirm the beginning of the trip
     private fun setBeginTripDialog() {
-
         //Set dialog title
         val titleDialogTitle: TextView = findViewById(R.id.dialogTitleConfirm)
         titleDialogTitle.text = getString(R.string.start_trip_question)
@@ -440,6 +438,7 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
 
                     //Call the webservice when the distance is different of 1000 meters
                     if (first_flag) {
+                        mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 17f))
                         lastLocationInvocation = lastLocation
                         drawVehicleMarkers(mMap, lastLocation)
                         first_flag = false
@@ -449,7 +448,10 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
                         }
                     mMap.uiSettings.isScrollGesturesEnabled = true
                     mMap.isMyLocationEnabled = true
-                    mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 18f))
+
+                    if (location.distanceTo(lastLocationInvocation) > 1) {
+                        mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 17f))
+                    }
                 }
             }
         }
@@ -483,28 +485,28 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
                     val responseVehicles = response.body()
                     if (response.isSuccessful) {
                         if (responseVehicles != null) {
-                            responseVehicles.forEach { h ->
-
+                            var vehiclesList = mutableListOf<Vehicle>()
+                            responseVehicles.forEachIndexed { pos, h ->
+                                vehiclesList.add(h)
                                 //Add an marker
                                 val markLatLng = LatLng(
                                     h.lastLocation!!.coordinates[0],
                                     h.lastLocation.coordinates[1]
                                 )
 
-                                mMap.addMarker(
-                                    MarkerOptions()
+                                var marker = MarkerOptions()
                                         .position(markLatLng)
                                         .title("Bike Point")
+                                        .snippet(pos.toString())
                                         .icon(
                                             ImageUtils().bitmapDescriptorFromVector(
                                                 applicationContext,
                                                 R.drawable.ic_bike_marker
                                             )
                                         )
-                                )
-                                mMap.setInfoWindowAdapter(CustomMarkerInfo(this@RouteActivity, h))
-
+                                mMap.addMarker(marker)
                             }
+                            mMap.setInfoWindowAdapter(CustomMarkerInfo(this@RouteActivity, responseVehicles))
                         }
                     } else {
                         Log.d(
