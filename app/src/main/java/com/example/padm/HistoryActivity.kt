@@ -58,11 +58,7 @@ class HistoryActivity : AppCompatActivity() {
             connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_WIFI)!!.state == NetworkInfo.State.CONNECTED
         ){
             if(Firebase.auth.currentUser == null){
-                sessionManager.clearAuthToken()
-                Toast.makeText(this,getString(R.string.sessionExpired), Toast.LENGTH_SHORT).show()
-                val intent = Intent(this, LoginActivity::class.java)
-                startActivity(intent)
-                finish()
+                sessionManager.loggedInProtect(this)
             }else{
                 getHistory()
             }
