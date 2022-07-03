@@ -83,4 +83,5 @@
     <string name="update_success">Atualizado!</string>
     <string name="recoverPw">Recuperar palavra-pass</string>
     <string name="recover">Recuperar</string>
+    <string name="status">Status</string>
 </resources>
