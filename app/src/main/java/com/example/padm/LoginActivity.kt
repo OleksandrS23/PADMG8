@@ -28,6 +28,7 @@ class LoginActivity : AppCompatActivity() {
 
     private lateinit var sessionManager: ApiSessionManager
     private lateinit var apiClient: ApiClient
+    private lateinit var forgotPassword: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,6 +37,12 @@ class LoginActivity : AppCompatActivity() {
 
         apiClient = ApiClient()
         sessionManager = ApiSessionManager(baseContext)
+
+        forgotPassword = findViewById(R.id.login_resetpw_tv)
+        forgotPassword.setOnClickListener {
+            val intent = Intent(this@LoginActivity, ResetPasswordActivity::class.java)
+            startActivity(intent)
+        }
     }
 
     fun doLogin(view: View) {
@@ -58,6 +65,7 @@ class LoginActivity : AppCompatActivity() {
                             val loginResponse = response.body()
 
                             if (loginResponse != null) {
+                                sessionManager.saveAuthToken(loginResponse.token)
                                 //SECOND: AUTH TROUGH FIREBASE
                                 auth.signInWithEmailAndPassword(email, password)
                                     .addOnCompleteListener(this@LoginActivity) { task ->
