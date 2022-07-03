@@ -93,13 +93,8 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        if (Firebase.auth.currentUser == null) {
-            sessionManager.clearAuthToken()
-            Toast.makeText(this, getString(R.string.sessionExpired), Toast.LENGTH_SHORT).show()
-            val intent = Intent(this, LoginActivity::class.java)
-            startActivity(intent)
-            finish()
-        }
+        sessionManager = ApiSessionManager(baseContext)
+        sessionManager.loggedInProtect(this)
 
         getPushToken()
 
@@ -201,7 +196,6 @@ class RouteActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMarke
 
             //Initiate Route
             apiClient = ApiClient();
-            sessionManager = ApiSessionManager(baseContext)
 
             apiClient.getApiService(baseContext).createRoute(RouteRequest(vehicleId))
                 .enqueue(object : Callback<Route> {

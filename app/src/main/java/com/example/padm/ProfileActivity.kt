@@ -88,8 +88,6 @@ class ProfileActivity : AppCompatActivity() {
     }
 
     fun goActivityUser(view: View) {
-        val intent = Intent(this@ProfileActivity, UserActivity::class.java)
-        startActivity(intent)
         finish()
     }
 
