@@ -8,14 +8,15 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.example.padm.models.retrofit.AuthResponse
 import com.example.padm.models.retrofit.User
 import com.example.padm.models.retrofit.UserResquest
 import com.example.padm.utils.ApiClient
 import com.example.padm.utils.ApiSessionManager
+import com.example.padm.utils.DataUtils
 import com.example.padm.utils.DatePickerFragment
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.ktx.auth
-import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.ktx.Firebase
 import retrofit2.Call
 import retrofit2.Callback
@@ -24,7 +25,6 @@ import retrofit2.Response
 class RegisterActivity : AppCompatActivity() {
 
     private lateinit var auth: FirebaseAuth
-    val db = Firebase.firestore
 
     private lateinit var sessionManager: ApiSessionManager
     private lateinit var apiClient: ApiClient
