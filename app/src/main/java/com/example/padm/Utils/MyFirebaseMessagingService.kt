@@ -27,10 +27,10 @@ class MyFirebaseMessagingService: FirebaseMessagingService() {
         }
         remoteMessage.notification?.let {
             Log.d(TAG, "Message Notification Body: ${it.body}")
-            sendNotification(it.body ?: "Body")
+            sendNotification(it.title, it.body)
         }
     }
-    private fun sendNotification(messageBody: String) {
+    private fun sendNotification(messageTitle: String?, messageBody: String?) {
         val intent = Intent(this, MainActivity::class.java)
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
         val pendingIntent = PendingIntent.getActivity(this, 0 /* Request code */, intent,
@@ -38,8 +38,8 @@ class MyFirebaseMessagingService: FirebaseMessagingService() {
         val defaultSoundUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
         val notificationBuilder = NotificationCompat.Builder(this, "1")
             .setSmallIcon(R.mipmap.ic_launcher)
-            .setContentTitle("Notif")
-            .setContentText(messageBody)
+            .setContentTitle(messageTitle ?: "Cykel Notification")
+            .setContentText(messageBody ?: "Cykel Notification")
             .setAutoCancel(true)
             .setSound(defaultSoundUri)
             .setContentIntent(pendingIntent)
