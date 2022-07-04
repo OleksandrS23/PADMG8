@@ -1,9 +1,6 @@
 package com.example.padm.room.dao
 
-import androidx.room.Dao
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
-import androidx.room.Query
+import androidx.room.*
 import com.example.padm.room.entities.Route
 
 @Dao
@@ -14,4 +11,6 @@ interface RouteDao {
     fun findById(id: String): Route
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insert(vararg route: Route)
+    @Query("DELETE FROM Route")
+    fun deleteAll()
 }
