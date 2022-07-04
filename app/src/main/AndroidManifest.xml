@@ -3,10 +3,8 @@
     package="com.example.padm">
     <!-- Location Permissions -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <!-- Camera Permissions -->
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.CAMERA" />
 
@@ -21,6 +19,9 @@
         android:roundIcon="@drawable/ic_logo_done"
         android:supportsRtl="true"
         android:theme="@style/Theme.PADM">
+        <activity
+            android:name=".ResetPasswordActivity"
+            android:exported="false" />
 
         <service
             android:name=".utils.MyFirebaseMessagingService"

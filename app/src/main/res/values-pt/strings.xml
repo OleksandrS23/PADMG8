@@ -81,4 +81,7 @@
     <string name="register_fail">Registo falhou</string>
     <string name="update_failed">Atualização falhou!</string>
     <string name="update_success">Atualizado!</string>
+    <string name="recoverPw">Recuperar palavra-pass</string>
+    <string name="recover">Recuperar</string>
+    <string name="status">Status</string>
 </resources>
