@@ -21,9 +21,9 @@ class TripDataFormat {
             else if(second < 60)
                 return second.toString() + context.getString(R.string.sec)
             else if(second < 3600)
-                return (second / 3600).toInt().toString() + context.getString(R.string.min)
+                return (second / 60).toInt().toString() + context.getString(R.string.min)
             else
-                return (second / 3600 / 60).toInt().toString() + context.getString(R.string.h)
+                return (second / 60 / 60).toInt().toString() + context.getString(R.string.h)
         }
 
         fun getCost(eur: Double?, context: Context): String{

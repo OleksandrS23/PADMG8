@@ -8,7 +8,7 @@ data class User(
     var id: String,
 
     @SerializedName("admin")
-    var admin: Boolean,
+    var admin: Boolean?,
 
     @SerializedName("name")
     var name: String,
@@ -17,5 +17,5 @@ data class User(
     var email: String,
 
     @SerializedName("date")
-    var birthday: String
+    var birthday: String?
 )

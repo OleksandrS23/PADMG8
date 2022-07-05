@@ -48,7 +48,7 @@ class ProfileActivity : AppCompatActivity() {
                     if(responseLogin != null){
                         email.setText(responseLogin.email)
                         username.setText(responseLogin.name)
-                        birthday.setText(responseLogin.birthday.split("T")[0])
+                        birthday.setText(responseLogin.birthday!!.split("T")[0])
                     }
                 }
             })
