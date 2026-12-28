@@ -15,3 +15,11 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# secrets stay out of git
+.env
+.env.*
+!.env.example
+serviceAccount.json
+*.key
+*.pem
